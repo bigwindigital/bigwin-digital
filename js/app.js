@@ -326,7 +326,7 @@ function initCalendarScheduler() {
   const day1Weekday = day1.toLocaleDateString('en-US', { weekday: 'long' });
   const day2Weekday = day2.toLocaleDateString('en-US', { weekday: 'long' });
 
-  // 2. Make "In 2 Days" dynamic as per the day (fixes hardcoded "Friday")
+  // 2. Make "In 2 Days" dynamic as per the day
   const day2Btn = document.getElementById('cal-day-2') || dayButtons[2];
   if (day2Btn) {
     day2Btn.setAttribute('data-calendar-day', day2Weekday);
@@ -353,7 +353,7 @@ function initCalendarScheduler() {
     }
   }
 
-  // Set default selection (Tomorrow is popular & always has full slots; or Today if slots remain)
+  // Set default selection
   let selectedDay = 'Tomorrow';
   let selectedTime = '10:30 AM IST';
 
@@ -363,7 +363,48 @@ function initCalendarScheduler() {
     }
   }
 
-  // 3. Disable past IST time slots for Today
+  // Helper to ensure 100% consistent colors for slot states
+  function applySlotStyle(btn, state) {
+    if (state === 'selected') {
+      btn.disabled = false;
+      btn.removeAttribute('aria-disabled');
+      btn.style.setProperty('background', '#00df59', 'important');
+      btn.style.setProperty('color', '#000000', 'important');
+      btn.style.setProperty('border-color', '#00df59', 'important');
+      btn.style.setProperty('font-weight', '700', 'important');
+      btn.style.setProperty('opacity', '1', 'important');
+      btn.style.setProperty('text-decoration', 'none', 'important');
+      btn.style.setProperty('cursor', 'pointer', 'important');
+      btn.style.setProperty('pointer-events', 'auto', 'important');
+      btn.title = '';
+    } else if (state === 'disabled') {
+      btn.disabled = true;
+      btn.setAttribute('aria-disabled', 'true');
+      btn.style.setProperty('background', '#0a0e0b', 'important');
+      btn.style.setProperty('color', '#52525b', 'important');
+      btn.style.setProperty('border-color', '#27272a', 'important');
+      btn.style.setProperty('font-weight', '600', 'important');
+      btn.style.setProperty('opacity', '0.35', 'important');
+      btn.style.setProperty('text-decoration', 'line-through', 'important');
+      btn.style.setProperty('cursor', 'not-allowed', 'important');
+      btn.style.setProperty('pointer-events', 'none', 'important');
+      btn.title = 'This slot has already passed for today in IST';
+    } else { // 'available' - all unselected available buttons share the exact same clean light text color
+      btn.disabled = false;
+      btn.removeAttribute('aria-disabled');
+      btn.style.setProperty('background', '#18181b', 'important');
+      btn.style.setProperty('color', '#e4e4e7', 'important');
+      btn.style.setProperty('border-color', '#27272a', 'important');
+      btn.style.setProperty('font-weight', '600', 'important');
+      btn.style.setProperty('opacity', '1', 'important');
+      btn.style.setProperty('text-decoration', 'none', 'important');
+      btn.style.setProperty('cursor', 'pointer', 'important');
+      btn.style.setProperty('pointer-events', 'auto', 'important');
+      btn.title = '';
+    }
+  }
+
+  // 3. Disable past IST time slots for Today and refresh styles
   function refreshSlotsAvailability() {
     const isToday = selectedDay === 'Today';
     let firstAvailableSlot = null;
@@ -376,20 +417,8 @@ function initCalendarScheduler() {
       const isPast = isToday && ((nowIST.getHours() > h) || (nowIST.getHours() === h && nowIST.getMinutes() >= m));
 
       if (isPast) {
-        // Disabled: unclickable, greyed out, line-through
-        btn.disabled = true;
-        btn.setAttribute('aria-disabled', 'true');
-        btn.classList.add('opacity-30', 'pointer-events-none', 'line-through');
-        btn.classList.remove('hover:border-[#00df59]/40', 'bg-[#00df59]', 'text-black', 'font-bold');
-        btn.classList.add('border-zinc-800', 'bg-zinc-900', 'text-zinc-500');
-        btn.title = 'This slot has already passed for today in IST';
+        applySlotStyle(btn, 'disabled');
       } else {
-        // Available: fully clickable
-        btn.disabled = false;
-        btn.removeAttribute('aria-disabled');
-        btn.classList.remove('opacity-30', 'pointer-events-none', 'line-through');
-        btn.classList.add('hover:border-[#00df59]/40');
-        btn.title = '';
         if (!firstAvailableSlot) firstAvailableSlot = slotTime;
         if (slotTime === selectedTime) selectedSlotStillValid = true;
       }
@@ -402,15 +431,19 @@ function initCalendarScheduler() {
       selectedTime = 'No slots available';
     }
 
-    // Refresh button active highlights
+    // Apply selected vs available styling
     slotButtons.forEach(b => {
       const slotTime = b.getAttribute('data-time-slot');
-      if (slotTime === selectedTime && !b.disabled) {
-        b.classList.add('bg-[#00df59]', 'text-black', 'font-bold');
-        b.classList.remove('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
-      } else if (!b.disabled) {
-        b.classList.remove('bg-[#00df59]', 'text-black', 'font-bold');
-        b.classList.add('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
+      const h = parseInt(b.getAttribute('data-hour') || '0', 10);
+      const m = parseInt(b.getAttribute('data-minute') || '0', 10);
+      const isPast = isToday && ((nowIST.getHours() > h) || (nowIST.getHours() === h && nowIST.getMinutes() >= m));
+
+      if (isPast) {
+        applySlotStyle(b, 'disabled');
+      } else if (slotTime === selectedTime) {
+        applySlotStyle(b, 'selected');
+      } else {
+        applySlotStyle(b, 'available');
       }
     });
 
@@ -441,17 +474,30 @@ function initCalendarScheduler() {
 
   // Slot buttons click handler
   slotButtons.forEach(btn => {
+    // Hover effects for unselected available slots
+    btn.addEventListener('mouseenter', () => {
+      if (!btn.disabled && btn.getAttribute('data-time-slot') !== selectedTime) {
+        btn.style.setProperty('border-color', '#00df59', 'important');
+      }
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (!btn.disabled && btn.getAttribute('data-time-slot') !== selectedTime) {
+        btn.style.setProperty('border-color', '#27272a', 'important');
+      }
+    });
+
     btn.addEventListener('click', () => {
       if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+      selectedTime = btn.getAttribute('data-time-slot');
       slotButtons.forEach(b => {
         if (!b.disabled) {
-          b.classList.remove('bg-[#00df59]', 'text-black', 'font-bold');
-          b.classList.add('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
+          if (b.getAttribute('data-time-slot') === selectedTime) {
+            applySlotStyle(b, 'selected');
+          } else {
+            applySlotStyle(b, 'available');
+          }
         }
       });
-      btn.classList.add('bg-[#00df59]', 'text-black', 'font-bold');
-      btn.classList.remove('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
-      selectedTime = btn.getAttribute('data-time-slot');
       updateSlotDisplay();
     });
   });
