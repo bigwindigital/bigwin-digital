@@ -44,7 +44,7 @@ h1,h2,h3{font-family:'Outfit',sans-serif}
 label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6px}
 
 /* ── Stats ── */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px}
 .stat{background:#0a0d0b;border:1px solid #00df5922;border-radius:14px;padding:20px}
 .stat-num{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:#00ff66}
 .stat-label{font-size:12px;color:#64748b;margin-top:4px}
@@ -238,9 +238,6 @@ label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6
 
         <div class="stats">
           <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-label">Total Posts</div></div>
-          <div class="stat"><div class="stat-num" style="color:#fff" id="s-perf">0</div><div class="stat-label">Performance</div></div>
-          <div class="stat"><div class="stat-num" style="color:#fff" id="s-cro">0</div><div class="stat-label">Shopify & CRO</div></div>
-          <div class="stat"><div class="stat-num" style="color:#fff" id="s-seo">0</div><div class="stat-label">SEO & Social</div></div>
           <div class="stat" style="cursor:pointer" onclick="show('leads')"><div class="stat-num" style="color:#00ff66" id="s-leads">0</div><div class="stat-label">Total Leads</div></div>
         </div>
 
@@ -862,9 +859,6 @@ async function loadPosts() {
 // ─── Dashboard render ─────────────────────────────────────────────────────
 function renderDash() {
   document.getElementById('s-total').textContent = posts.length;
-  document.getElementById('s-perf').textContent  = posts.filter(p => p.category === 'performance').length;
-  document.getElementById('s-cro').textContent   = posts.filter(p => p.category === 'cro').length;
-  document.getElementById('s-seo').textContent   = posts.filter(p => ['seo','social','strategy'].includes(p.category)).length;
   document.getElementById('s-leads').textContent = leads.length;
 
   const el = document.getElementById('dash-list');
