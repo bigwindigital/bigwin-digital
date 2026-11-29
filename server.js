@@ -167,7 +167,7 @@ function compileJsonLd(post) {
     if (!breadcrumbs || !breadcrumbs.length) {
       breadcrumbs = [
         { name: 'Home', url: base },
-        { name: 'Blog', url: `${base}/blog.html` },
+        { name: 'Blog', url: `${base}/blog` },
         { name: title, url: url }
       ];
     }
@@ -275,29 +275,29 @@ function renderFaqAccordion(post) {
             <svg class="w-4 h-4 text-[#00df59] transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute top-full left-0 mt-2 w-80 rounded-2xl bg-[#080d09] border border-[#00df59]/30 p-2.5 shadow-2xl shadow-black backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-            <a href="/website-development.html" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
+            <a href="/website-development" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
               <div class="w-9 h-9 rounded-lg bg-[#00df59]/15 border border-[#00df59]/30 flex items-center justify-center text-[#00ff66] flex-shrink-0 group-hover/item:border-[#00ff66] transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/item:text-[#00ff66] transition-colors">Website Development</div><div class="text-xs text-slate-400 mt-0.5">High-Converting Shopify &amp; CRO Stores</div></div>
             </a>
-            <a href="/search-engine-optimisation.html" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
+            <a href="/search-engine-optimisation" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
               <div class="w-9 h-9 rounded-lg bg-[#00df59]/15 border border-[#00df59]/30 flex items-center justify-center text-[#00ff66] flex-shrink-0 group-hover/item:border-[#00ff66] transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/item:text-[#00ff66] transition-colors">Search Engine Optimisation</div><div class="text-xs text-slate-400 mt-0.5">E-Commerce Keyword &amp; Technical SEO</div></div>
             </a>
-            <a href="/social-media-optimisation.html" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
+            <a href="/social-media-optimisation" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
               <div class="w-9 h-9 rounded-lg bg-[#00df59]/15 border border-[#00df59]/30 flex items-center justify-center text-[#00ff66] flex-shrink-0 group-hover/item:border-[#00ff66] transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/item:text-[#00ff66] transition-colors">Social Media Optimisation</div><div class="text-xs text-slate-400 mt-0.5">Viral Short-Form Reels &amp; Creator UGC</div></div>
             </a>
-            <a href="/performance-marketing.html" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
+            <a href="/performance-marketing" class="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#00df59]/10 transition-colors group/item">
               <div class="w-9 h-9 rounded-lg bg-[#00df59]/15 border border-[#00df59]/30 flex items-center justify-center text-[#00ff66] flex-shrink-0 group-hover/item:border-[#00ff66] transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/item:text-[#00ff66] transition-colors">Performance Marketing</div><div class="text-xs text-slate-400 mt-0.5">Google, Meta &amp; TikTok Ads Scaling</div></div>
             </a>
           </div>
         </div>
 
-        <a href="/about.html" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">About Us</a>
-        <a href="/blog.html" class="nav-link text-sm lg:text-base font-semibold text-[#00ff66] border-b-2 border-[#00ff66] pb-1 transition-colors">Blog</a>
-        <a href="/pricing.html" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">Pricing</a>
-        <a href="/contact.html" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">Contact</a>
+        <a href="/about" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">About Us</a>
+        <a href="/blog" class="nav-link text-sm lg:text-base font-semibold text-[#00ff66] border-b-2 border-[#00ff66] pb-1 transition-colors">Blog</a>
+        <a href="/pricing" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">Pricing</a>
+        <a href="/contact" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">Contact</a>
 
         <!-- Tools Dropdown -->
         <div class="relative group">
@@ -306,19 +306,19 @@ function renderFaqAccordion(post) {
             <svg class="w-4 h-4 text-[#00df59] transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute top-full right-0 mt-2 w-64 rounded-2xl bg-[#080d09] border border-[#00df59]/30 p-2 shadow-2xl shadow-black backdrop-blur-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-            <a href="/roi-calculator.html" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
+            <a href="/roi-calculator" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
               <div class="w-8 h-8 rounded-lg bg-[#00df59]/15 border border-[#00df59]/25 flex items-center justify-center text-[#00ff66] flex-shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/t:text-[#00ff66]">ROI Calculator</div><div class="text-xs text-slate-400">Project your revenue growth</div></div>
             </a>
-            <a href="/ad-budget-planner.html" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
+            <a href="/ad-budget-planner" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
               <div class="w-8 h-8 rounded-lg bg-[#00df59]/15 border border-[#00df59]/25 flex items-center justify-center text-[#00ff66] flex-shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/t:text-[#00ff66]">Ad Budget Planner</div><div class="text-xs text-slate-400">Plan your ad spend by goal</div></div>
             </a>
-            <a href="/roas-calculator.html" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
+            <a href="/roas-calculator" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
               <div class="w-8 h-8 rounded-lg bg-[#00df59]/15 border border-[#00df59]/25 flex items-center justify-center text-[#00ff66] flex-shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/t:text-[#00ff66]">ROAS Calculator</div><div class="text-xs text-slate-400">Measure return on ad spend</div></div>
             </a>
-            <a href="/ltv-calculator.html" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
+            <a href="/ltv-calculator" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#00df59]/10 transition-colors group/t">
               <div class="w-8 h-8 rounded-lg bg-[#00df59]/15 border border-[#00df59]/25 flex items-center justify-center text-[#00ff66] flex-shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
               <div><div class="text-sm font-bold text-white group-hover/t:text-[#00ff66]">Customer LTV Calculator</div><div class="text-xs text-slate-400">Know your customer value</div></div>
             </a>
@@ -328,7 +328,7 @@ function renderFaqAccordion(post) {
 
       <!-- Desktop CTA -->
       <div class="hidden md:flex items-center gap-5">
-        <a href="/contact.html" class="btn-neon px-6 py-3.5 rounded-xl text-sm lg:text-base font-extrabold flex items-center gap-2.5 shadow-lg shadow-[#00df59]/25">
+        <a href="/contact" class="btn-neon px-6 py-3.5 rounded-xl text-sm lg:text-base font-extrabold flex items-center gap-2.5 shadow-lg shadow-[#00df59]/25">
           <span>Free Store Audit</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
@@ -353,27 +353,27 @@ function renderFaqAccordion(post) {
     <div class="flex flex-col gap-4 text-base font-medium text-slate-200 my-auto overflow-y-auto py-4">
       <div class="text-xs uppercase font-mono tracking-wider text-[#00df59] font-bold">Services</div>
       <div class="flex flex-col gap-2.5 pl-3 border-l border-[#00df59]/30">
-        <a href="/website-development.html" class="mobile-nav-link text-sm hover:text-[#00ff66]">Website Development</a>
-        <a href="/search-engine-optimisation.html" class="mobile-nav-link text-sm hover:text-[#00ff66]">Search Engine Optimisation</a>
-        <a href="/social-media-optimisation.html" class="mobile-nav-link text-sm hover:text-[#00ff66]">Social Media Optimisation</a>
-        <a href="/performance-marketing.html" class="mobile-nav-link text-sm hover:text-[#00ff66]">Performance Marketing</a>
+        <a href="/website-development" class="mobile-nav-link text-sm hover:text-[#00ff66]">Website Development</a>
+        <a href="/search-engine-optimisation" class="mobile-nav-link text-sm hover:text-[#00ff66]">Search Engine Optimisation</a>
+        <a href="/social-media-optimisation" class="mobile-nav-link text-sm hover:text-[#00ff66]">Social Media Optimisation</a>
+        <a href="/performance-marketing" class="mobile-nav-link text-sm hover:text-[#00ff66]">Performance Marketing</a>
       </div>
-      <a href="/about.html" class="mobile-nav-link text-lg hover:text-[#00ff66] pt-2">About Us</a>
-      <a href="/blog.html" class="mobile-nav-link text-lg text-[#00ff66] font-bold">Blog &amp; Insights</a>
-      <a href="/pricing.html" class="mobile-nav-link text-lg hover:text-[#00ff66]">Pricing Packages</a>
-      <a href="/contact.html" class="mobile-nav-link text-lg hover:text-[#00ff66]">Contact</a>
+      <a href="/about" class="mobile-nav-link text-lg hover:text-[#00ff66] pt-2">About Us</a>
+      <a href="/blog" class="mobile-nav-link text-lg text-[#00ff66] font-bold">Blog &amp; Insights</a>
+      <a href="/pricing" class="mobile-nav-link text-lg hover:text-[#00ff66]">Pricing Packages</a>
+      <a href="/contact" class="mobile-nav-link text-lg hover:text-[#00ff66]">Contact</a>
       <div class="border-t border-zinc-800 pt-4 mt-2">
         <div class="text-xs uppercase font-mono tracking-wider text-[#00df59] font-bold mb-3">Tools</div>
         <div class="flex flex-col gap-2">
-          <a href="/roi-calculator.html" class="hover:text-[#00ff66] text-sm">ROI Calculator</a>
-          <a href="/ad-budget-planner.html" class="hover:text-[#00ff66] text-sm">Ad Budget Planner</a>
-          <a href="/roas-calculator.html" class="hover:text-[#00ff66] text-sm">ROAS Calculator</a>
-          <a href="/ltv-calculator.html" class="hover:text-[#00ff66] text-sm">Customer LTV Calculator</a>
+          <a href="/roi-calculator" class="hover:text-[#00ff66] text-sm">ROI Calculator</a>
+          <a href="/ad-budget-planner" class="hover:text-[#00ff66] text-sm">Ad Budget Planner</a>
+          <a href="/roas-calculator" class="hover:text-[#00ff66] text-sm">ROAS Calculator</a>
+          <a href="/ltv-calculator" class="hover:text-[#00ff66] text-sm">Customer LTV Calculator</a>
         </div>
       </div>
     </div>
     <div class="flex flex-col gap-3">
-      <a href="/contact.html" class="btn-neon w-full py-3.5 rounded-xl font-bold text-center">Claim Free Growth Audit</a>
+      <a href="/contact" class="btn-neon w-full py-3.5 rounded-xl font-bold text-center">Claim Free Growth Audit</a>
     </div>
   </div>
   `;
@@ -434,10 +434,10 @@ function renderFooter(year) {
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Services</h4>
           <ul class="space-y-2.5 text-xs text-slate-400">
-            <li><a href="/website-development.html" class="hover:text-[#00ff66] transition-colors">Website Development</a></li>
-            <li><a href="/search-engine-optimisation.html" class="hover:text-[#00ff66] transition-colors">Search Engine Optimisation</a></li>
-            <li><a href="/social-media-optimisation.html" class="hover:text-[#00ff66] transition-colors">Social Media Optimisation</a></li>
-            <li><a href="/performance-marketing.html" class="hover:text-[#00ff66] transition-colors">Performance Marketing</a></li>
+            <li><a href="/website-development" class="hover:text-[#00ff66] transition-colors">Website Development</a></li>
+            <li><a href="/search-engine-optimisation" class="hover:text-[#00ff66] transition-colors">Search Engine Optimisation</a></li>
+            <li><a href="/social-media-optimisation" class="hover:text-[#00ff66] transition-colors">Social Media Optimisation</a></li>
+            <li><a href="/performance-marketing" class="hover:text-[#00ff66] transition-colors">Performance Marketing</a></li>
           </ul>
         </div>
 
@@ -445,11 +445,11 @@ function renderFooter(year) {
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Company</h4>
           <ul class="space-y-2.5 text-xs text-slate-400">
-            <li><a href="/about.html" class="hover:text-[#00ff66] transition-colors">About Bigwin Digital</a></li>
-            <li><a href="/blog.html" class="hover:text-[#00ff66] transition-colors">Blog &amp; Insights</a></li>
-            <li><a href="/pricing.html" class="hover:text-[#00ff66] transition-colors">Pricing Packages</a></li>
-            <li><a href="/contact.html" class="hover:text-[#00ff66] transition-colors">Contact Us</a></li>
-            <li><a href="/roi-calculator.html" class="hover:text-[#00ff66] transition-colors">ROI Calculator</a></li>
+            <li><a href="/about" class="hover:text-[#00ff66] transition-colors">About Bigwin Digital</a></li>
+            <li><a href="/blog" class="hover:text-[#00ff66] transition-colors">Blog &amp; Insights</a></li>
+            <li><a href="/pricing" class="hover:text-[#00ff66] transition-colors">Pricing Packages</a></li>
+            <li><a href="/contact" class="hover:text-[#00ff66] transition-colors">Contact Us</a></li>
+            <li><a href="/roi-calculator" class="hover:text-[#00ff66] transition-colors">ROI Calculator</a></li>
           </ul>
         </div>
 
@@ -493,7 +493,7 @@ function renderFooter(year) {
     const post  = posts.find(p => p.slug === slug);
     if (!post || post.status === 'draft') {
       res.writeHead(404, { 'Content-Type': 'text/html' });
-      return res.end('<h1>404 — Blog post not found</h1><p><a href="/blog.html">Back to Blog</a></p>');
+      return res.end('<h1>404 — Blog post not found</h1><p><a href="/blog">Back to Blog</a></p>');
     }
     const CAT_LABEL = {
       performance: 'Performance Marketing', cro: 'Shopify & CRO',
@@ -568,9 +568,9 @@ ${JSON.stringify(jsonLd, null, 2)}
 
       <!-- Breadcrumb -->
       <nav class="text-xs text-slate-500 mb-8 flex items-center gap-2">
-        <a href="/index.html" class="hover:text-[#00ff66] transition-colors">Home</a>
+        <a href="/" class="hover:text-[#00ff66] transition-colors">Home</a>
         <span>/</span>
-        <a href="/blog.html" class="hover:text-[#00ff66] transition-colors">Blog</a>
+        <a href="/blog" class="hover:text-[#00ff66] transition-colors">Blog</a>
         <span>/</span>
         <span class="text-slate-400">${post.title}</span>
       </nav>
@@ -611,14 +611,14 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="mt-16 p-8 rounded-2xl bg-[#060a07] border border-[#00df59]/20 text-center">
         <h3 class="font-heading text-xl font-bold text-white mb-2">Ready to Grand Your Brand?</h3>
         <p class="text-slate-400 text-sm mb-6">Let's talk about how Bigwin Digital can grow your business.</p>
-        <a href="/contact.html" class="inline-flex items-center gap-2 bg-[#00df59] text-black font-bold text-sm px-7 py-3 rounded-xl hover:bg-[#00ff66] transition-colors">
+        <a href="/contact" class="inline-flex items-center gap-2 bg-[#00df59] text-black font-bold text-sm px-7 py-3 rounded-xl hover:bg-[#00ff66] transition-colors">
           Get a Free Audit &rarr;
         </a>
       </div>
 
       <!-- Back -->
       <div class="mt-10 text-center">
-        <a href="/blog.html" class="text-sm text-[#00df59] hover:text-[#00ff66] transition-colors">&larr; Back to all articles</a>
+        <a href="/blog" class="text-sm text-[#00df59] hover:text-[#00ff66] transition-colors">&larr; Back to all articles</a>
       </div>
 
     </div>
@@ -766,10 +766,17 @@ ${JSON.stringify(jsonLd, null, 2)}
   // ── Static file serving ───────────────────────────────────────────────────
 
   let reqPath = url;
-  if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
+  if (reqPath === '/' || reqPath === '') reqPath = '/';
 
-  const filePath    = path.join(PUBLIC_DIR, reqPath);
-  const ext         = path.extname(filePath).toLowerCase();
+  let filePath = path.join(PUBLIC_DIR, reqPath);
+  let ext      = path.extname(filePath).toLowerCase();
+
+  // Clean URLs support: resolve /page to /page.html
+  if (!ext && fs.existsSync(filePath + '.html')) {
+    filePath = filePath + '.html';
+    ext = '.html';
+  }
+
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
   fs.readFile(filePath, (err, content) => {
@@ -782,9 +789,9 @@ ${JSON.stringify(jsonLd, null, 2)}
         res.end(`<h1>500 Server Error</h1><p>${err.code}</p>`);
       }
     } else {
-      // For blog.html: inject posts as a server-side variable so they
+      // For blog: inject posts as a server-side variable so they
       // appear instantly without waiting for the fetch to complete
-      if (reqPath === '/blog.html') {
+      if (reqPath === '/blog' || reqPath === '/blog') {
         const posts = readPosts().filter(p => p.status !== 'draft');
         const injection = `<script>window.__INJECTED_POSTS__ = ${JSON.stringify(posts)};</script>`;
         let html = content.toString('utf-8');
@@ -803,7 +810,7 @@ server.listen(PORT, () => {
   console.log('\n==================================================');
   console.log('  Bigwin Digital - Local Preview Server');
   console.log(`  Website  → http://localhost:${PORT}`);
-  console.log(`  Admin    → http://localhost:${PORT}/admin.html`);
+  console.log(`  Admin    → http://localhost:${PORT}/admin`);
   console.log(`  Blog API → http://localhost:${PORT}/api/posts`);
   console.log('  Press Ctrl + C to stop');
   console.log('==================================================\n');
