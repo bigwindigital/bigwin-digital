@@ -339,18 +339,48 @@ function initCalendarScheduler() {
   }
 
   if (bookingConfirmBtn && bookingSuccessEl && bookingInterfaceEl) {
-    bookingConfirmBtn.addEventListener('click', () => {
+    bookingConfirmBtn.addEventListener('click', async () => {
       const emailInput = document.getElementById('booking-email-input');
-      if (emailInput && !emailInput.value.includes('@')) {
+      const nameInput  = document.getElementById('booking-name-input');
+      const storeInput = document.getElementById('booking-store-input');
+
+      if (emailInput && (!emailInput.value || !emailInput.value.includes('@'))) {
         emailInput.focus();
         emailInput.classList.add('ring-2', 'ring-red-500');
         setTimeout(() => emailInput.classList.remove('ring-2', 'ring-red-500'), 2000);
         return;
       }
 
+      const originalBtnHTML = bookingConfirmBtn.innerHTML;
+      bookingConfirmBtn.disabled = true;
+      bookingConfirmBtn.innerHTML = '<span>Scheduling Call...</span>';
+
+      const leadData = {
+        name: (nameInput && nameInput.value.trim()) || 'Website Visitor',
+        email: (emailInput && emailInput.value.trim()) || '',
+        website: (storeInput && storeInput.value.trim()) || '',
+        source: 'Strategy Session',
+        sessionSlot: `${selectedDay} at ${selectedTime}`,
+        notes: `30-Min Strategy Call booked for ${selectedDay} at ${selectedTime}`,
+        status: 'new'
+      };
+
+      try {
+        await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(leadData)
+        });
+      } catch (err) {
+        console.warn('Booking lead submit error:', err);
+      }
+
       bookingInterfaceEl.classList.add('hidden');
       bookingSuccessEl.classList.remove('hidden');
-      document.getElementById('confirmed-datetime-pill').textContent = `${selectedDay} at ${selectedTime}`;
+      const pill = document.getElementById('confirmed-datetime-pill');
+      if (pill) pill.textContent = `${selectedDay} at ${selectedTime}`;
+      bookingConfirmBtn.disabled = false;
+      bookingConfirmBtn.innerHTML = originalBtnHTML;
     });
   }
 }

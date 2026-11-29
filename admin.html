@@ -215,6 +215,11 @@ label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6
           Leads
           <span id="leads-new-badge" style="display:none;position:absolute;top:6px;right:8px;background:#00df59;color:#000;font-size:9px;font-weight:800;padding:1px 5px;border-radius:20px;line-height:1.6">NEW</span>
         </button>
+        <button class="nav-btn" id="nb-strategy" onclick="show('strategy')" style="position:relative">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Strategy Calls
+          <span id="strategy-new-badge" style="display:none;position:absolute;top:6px;right:8px;background:#38bdf8;color:#000;font-size:9px;font-weight:800;padding:1px 5px;border-radius:20px;line-height:1.6">0</span>
+        </button>
 
         
         <button class="nav-btn" id="nb-offer" onclick="show('offer')">
@@ -238,7 +243,8 @@ label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6
 
         <div class="stats">
           <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-label">Total Posts</div></div>
-          <div class="stat" style="cursor:pointer" onclick="show('leads')"><div class="stat-num" style="color:#00ff66" id="s-leads">0</div><div class="stat-label">Total Leads</div></div>
+          <div class="stat" style="cursor:pointer" onclick="show('leads')"><div class="stat-num" style="color:#00ff66" id="s-leads">0</div><div class="stat-label">Audit Leads</div></div>
+          <div class="stat" style="cursor:pointer" onclick="show('strategy')"><div class="stat-num" style="color:#38bdf8" id="s-strategy">0</div><div class="stat-label">Strategy Calls</div></div>
         </div>
 
         <div class="post-table">
@@ -564,6 +570,28 @@ label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6
         </div>
       </div>
 
+      <!-- Strategy Session Bookings -->
+      <div class="panel" id="p-strategy">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h1 style="font-size:24px;color:#fff;margin-bottom:4px">Strategy Session Bookings</h1>
+            <p style="font-size:14px;color:#64748b">30-Min Strategy Call requests scheduled via the website calendar.</p>
+          </div>
+          <button class="btn btn-green" style="font-size:12px;padding:8px 16px" onclick="exportStrategyCSV()">↓ Export CSV</button>
+        </div>
+
+        <div class="stats" style="margin-bottom:24px">
+          <div class="stat"><div class="stat-num" style="color:#38bdf8" id="st-total">0</div><div class="stat-label">Total Bookings</div></div>
+          <div class="stat"><div class="stat-num" style="color:#facc15" id="st-new">0</div><div class="stat-label">New</div></div>
+          <div class="stat"><div class="stat-num" style="color:#38bdf8" id="st-contacted">0</div><div class="stat-label">Contacted</div></div>
+          <div class="stat"><div class="stat-num" style="color:#4ade80" id="st-qualified">0</div><div class="stat-label">Qualified</div></div>
+        </div>
+
+        <div class="post-table">
+          <div id="strategy-list"><div style="padding:40px;text-align:center;color:#475569;font-size:13px">Loading strategy bookings…</div></div>
+        </div>
+      </div>
+
 
       <!-- ---------------------------------------------------------------
            OFFER POPUP PANEL
@@ -821,8 +849,8 @@ function boot() {
 }
 
 // ─── Panels ───────────────────────────────────────────────────────────────
-const PANELS = { dash:'p-dash', new:'p-new', posts:'p-posts', leads:'p-leads', offer:'p-offer' };
-const NAVS   = { dash:'nb-dash', new:'nb-new', posts:'nb-posts', leads:'nb-leads', offer:'nb-offer' };
+const PANELS = { dash:'p-dash', new:'p-new', posts:'p-posts', leads:'p-leads', strategy:'p-strategy', offer:'p-offer' };
+const NAVS   = { dash:'nb-dash', new:'nb-new', posts:'nb-posts', leads:'nb-leads', strategy:'nb-strategy', offer:'nb-offer' };
 
 function show(name) {
   Object.values(PANELS).forEach(id => {
@@ -834,7 +862,7 @@ function show(name) {
     if (el) el.classList.toggle('active', k === name);
   });
   if (name === 'dash' || name === 'posts') loadPosts();
-  if (name === 'dash' || name === 'leads') loadLeads();
+  if (name === 'dash' || name === 'leads' || name === 'strategy') loadLeads();
   if (name === 'offer') loadOfferPopup();
 }
 
@@ -867,7 +895,12 @@ async function loadPosts() {
 // ─── Dashboard render ─────────────────────────────────────────────────────
 function renderDash() {
   document.getElementById('s-total').textContent = posts.length;
-  document.getElementById('s-leads').textContent = leads.length;
+  const isStrat = l => l.source === 'Strategy Session' || !!l.sessionSlot || (l.notes && l.notes.includes('Strategy Call'));
+  const strategyLeads = leads.filter(isStrat);
+  const auditLeads = leads.filter(l => !isStrat(l));
+
+  const elLeads = document.getElementById('s-leads'); if (elLeads) elLeads.textContent = auditLeads.length;
+  const elStrat = document.getElementById('s-strategy'); if (elStrat) elStrat.textContent = strategyLeads.length;
 
   const el = document.getElementById('dash-list');
   if (posts.length === 0) {
@@ -933,11 +966,26 @@ async function loadLeads() {
     leads = await r.json();
   } catch { leads = []; }
   renderLeads();
+  renderStrategyLeads();
   renderDashLeads();
-  const el = document.getElementById('s-leads'); if (el) el.textContent = leads.length;
-  const newCount = leads.filter(l => l.status === 'new').length;
+
+  const isStrat = l => l.source === 'Strategy Session' || !!l.sessionSlot || (l.notes && l.notes.includes('Strategy Call'));
+  const strategyLeads = leads.filter(isStrat);
+  const auditLeads = leads.filter(l => !isStrat(l));
+
+  const elLeads = document.getElementById('s-leads'); if (elLeads) elLeads.textContent = auditLeads.length;
+  const elStrat = document.getElementById('s-strategy'); if (elStrat) elStrat.textContent = strategyLeads.length;
+
+  const newCount = auditLeads.filter(l => l.status === 'new').length;
   const badge = document.getElementById('leads-new-badge');
   if (badge) badge.style.display = newCount > 0 ? 'inline' : 'none';
+
+  const newStratCount = strategyLeads.filter(l => l.status === 'new').length;
+  const stratBadge = document.getElementById('strategy-new-badge');
+  if (stratBadge) {
+    stratBadge.textContent = newStratCount;
+    stratBadge.style.display = newStratCount > 0 ? 'inline' : 'none';
+  }
 }
 
 function leadRowHTML(l) {
@@ -945,13 +993,19 @@ function leadRowHTML(l) {
   const time = new Date(l.createdAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const sc = STATUS_COLOR[l.status]||'#94a3b8'; const sl = STATUS_LABEL[l.status]||l.status;
   const rev = REVENUE_LABEL[l.revenue]||l.revenue||'—';
+  const isStrategy = l.source === 'Strategy Session' || !!l.sessionSlot || (l.notes && l.notes.includes('Strategy Call'));
+
   return `<div class="post-row" style="flex-direction:column;gap:10px;align-items:stretch">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:36px;height:36px;border-radius:50%;background:#00df5918;border:1px solid #00df5940;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#00ff66;flex-shrink:0">${(l.name||'?').charAt(0).toUpperCase()}</div>
-        <div><div style="font-size:14px;font-weight:700;color:#fff">${l.name||'Unknown'}</div><div style="font-size:12px;color:#64748b">${l.email||'—'}${l.phone?' · '+l.phone:''}</div></div>
+        <div style="width:36px;height:36px;border-radius:50%;background:${isStrategy ? '#38bdf820' : '#00df5918'};border:1px solid ${isStrategy ? '#38bdf850' : '#00df5940'};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:${isStrategy ? '#38bdf8' : '#00ff66'};flex-shrink:0">${isStrategy ? '📅' : (l.name||'?').charAt(0).toUpperCase()}</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#fff">${l.name||'Unknown'}</div>
+          <div style="font-size:12px;color:#64748b">${l.email||'—'}${l.phone?' · '+l.phone:''}</div>
+        </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        ${isStrategy ? '<span style="font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;background:#38bdf820;color:#38bdf8;border:1px solid #38bdf850">📅 STRATEGY CALL</span>' : '<span style="font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;background:#00df5915;color:#00ff66;border:1px solid #00df5940">AUDIT LEAD</span>'}
         <span style="font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;background:${sc}20;color:${sc};border:1px solid ${sc}50">${sl}</span>
         <select onchange="updateLeadStatus('${l.id}',this.value)" style="background:#111;border:1px solid #334155;border-radius:8px;padding:4px 8px;font-size:11px;color:#94a3b8;cursor:pointer">
           <option value="">Change Status…</option>
@@ -961,9 +1015,9 @@ function leadRowHTML(l) {
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:10px;background:#0a0f0b;border-radius:10px;border:1px solid #1e2d20">
-      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Website</div><a href="${l.website||'#'}" target="_blank" style="font-size:12px;color:#00df59;word-break:break-all">${l.website||'—'}</a></div>
-      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Monthly Revenue</div><div style="font-size:12px;color:#e2e8f0">${rev}</div></div>
-      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Services</div><div style="font-size:11px;color:#94a3b8">${l.services||'—'}</div></div>
+      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Website / Store</div><a href="${l.website||'#'}" target="_blank" style="font-size:12px;color:#00df59;word-break:break-all">${l.website||'—'}</a></div>
+      ${l.sessionSlot ? `<div><div style="font-size:9px;color:#38bdf8;text-transform:uppercase;margin-bottom:2px;font-weight:700">Scheduled Session</div><div style="font-size:12px;color:#38bdf8;font-weight:700">🗓️ ${l.sessionSlot}</div></div>` : `<div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Monthly Revenue</div><div style="font-size:12px;color:#e2e8f0">${rev}</div></div>`}
+      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">${l.sessionSlot ? 'Source' : 'Services'}</div><div style="font-size:11px;color:#94a3b8">${l.sessionSlot ? (l.source||'Strategy Session') : (l.services||'—')}</div></div>
       <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Received</div><div style="font-size:12px;color:#e2e8f0">${date} ${time}</div></div>
       ${l.notes?`<div style="grid-column:1/-1"><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Notes</div><div style="font-size:12px;color:#94a3b8">${l.notes}</div></div>`:''}
     </div>
@@ -977,7 +1031,7 @@ function renderDashLeads() {
     el.innerHTML = `<div style="padding:48px;text-align:center">
       <div style="font-size:40px;margin-bottom:12px">📥</div>
       <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:8px">No leads yet</p>
-      <p style="font-size:12px;color:#64748b">When visitors fill the audit or contact form, they will appear here.</p>
+      <p style="font-size:12px;color:#64748b">When visitors fill the audit or calendar form, they will appear here.</p>
     </div>`;
     return;
   }
@@ -986,17 +1040,41 @@ function renderDashLeads() {
 }
 
 function renderLeads() {
+  const isStrat = l => l.source === 'Strategy Session' || !!l.sessionSlot || (l.notes && l.notes.includes('Strategy Call'));
+  const auditLeads = leads.filter(l => !isStrat(l));
   const setEl = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = val; };
-  setEl('l-total',     leads.length);
-  setEl('l-new',       leads.filter(l => l.status === 'new').length);
-  setEl('l-contacted', leads.filter(l => l.status === 'contacted').length);
-  setEl('l-qualified', leads.filter(l => l.status === 'qualified').length);
+  setEl('l-total',     auditLeads.length);
+  setEl('l-new',       auditLeads.filter(l => l.status === 'new').length);
+  setEl('l-contacted', auditLeads.filter(l => l.status === 'contacted').length);
+  setEl('l-qualified', auditLeads.filter(l => l.status === 'qualified').length);
   const el = document.getElementById('leads-list'); if (!el) return;
-  if (leads.length === 0) {
-    el.innerHTML = `<div style="padding:48px;text-align:center"><div style="font-size:40px;margin-bottom:12px">📥</div><p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:8px">No leads yet</p><p style="font-size:12px;color:#64748b">When visitors fill the audit form on your website, they appear here.</p></div>`;
+  if (auditLeads.length === 0) {
+    el.innerHTML = `<div style="padding:48px;text-align:center"><div style="font-size:40px;margin-bottom:12px">📥</div><p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:8px">No audit leads yet</p><p style="font-size:12px;color:#64748b">When visitors fill the audit form on your website, they appear here.</p></div>`;
     return;
   }
-  el.innerHTML = leads.map(leadRowHTML).join('');
+  el.innerHTML = auditLeads.map(leadRowHTML).join('');
+}
+
+function renderStrategyLeads() {
+  const isStrat = l => l.source === 'Strategy Session' || !!l.sessionSlot || (l.notes && l.notes.includes('Strategy Call'));
+  const strategyLeads = leads.filter(isStrat);
+  const setEl = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = val; };
+  setEl('st-total',     strategyLeads.length);
+  setEl('st-new',       strategyLeads.filter(l => l.status === 'new').length);
+  setEl('st-contacted', strategyLeads.filter(l => l.status === 'contacted').length);
+  setEl('st-qualified', strategyLeads.filter(l => l.status === 'qualified').length);
+
+  const el = document.getElementById('strategy-list');
+  if (!el) return;
+  if (strategyLeads.length === 0) {
+    el.innerHTML = `<div style="padding:48px;text-align:center">
+      <div style="font-size:40px;margin-bottom:12px">📅</div>
+      <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:8px">No strategy session bookings yet</p>
+      <p style="font-size:12px;color:#64748b">When founders book a 30-min strategy session via the website calendar, they appear here.</p>
+    </div>`;
+    return;
+  }
+  el.innerHTML = strategyLeads.map(leadRowHTML).join('');
 }
 
 async function updateLeadStatus(id, status) {
@@ -1017,10 +1095,11 @@ async function deleteLead(id) {
 
 function exportLeadsCSV() {
   if (!leads.length) { toast('No leads to export.', true); return; }
-  const headers = ['Name','Email','Phone','Website','Revenue','Services','Notes','Status','Date'];
+  const headers = ['Name','Email','Phone','Website','Revenue','Services','Source','Session Slot','Notes','Status','Date'];
   const rows = leads.map(l => [
     l.name||'', l.email||'', l.phone||'', l.website||'',
     REVENUE_LABEL[l.revenue]||l.revenue||'', l.services||'',
+    l.source||'', l.sessionSlot||'',
     (l.notes||'').replace(/,/g,' '), l.status||'new',
     new Date(l.createdAt).toLocaleDateString('en-GB')
   ].map(v => `"${v}"`).join(','));
@@ -1028,7 +1107,31 @@ function exportLeadsCSV() {
   const a = document.createElement('a');
   a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
   a.download = 'bigwin-leads-' + new Date().toISOString().slice(0,10) + '.csv';
-  a.click(); toast('CSV exported! 📊');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('CSV exported! 📊');
+}
+
+function exportStrategyCSV() {
+  const isStrat = l => l.source === 'Strategy Session' || !!l.sessionSlot || (l.notes && l.notes.includes('Strategy Call'));
+  const strategyLeads = leads.filter(isStrat);
+  if (!strategyLeads.length) { toast('No strategy bookings to export.', true); return; }
+  const headers = ['Name','Email','Store Website','Scheduled Slot','Status','Notes','Date Booked'];
+  const rows = strategyLeads.map(l => [
+    l.name||'', l.email||'', l.website||'',
+    l.sessionSlot||'', l.status||'new',
+    (l.notes||'').replace(/,/g,' '),
+    new Date(l.createdAt).toLocaleDateString('en-GB')
+  ].map(v => `"${v}"`).join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'bigwin-strategy-sessions-' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('Strategy CSV exported! 📊');
 }
 
 // ─── New Post ─────────────────────────────────────────────────────────────
