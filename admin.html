@@ -248,6 +248,14 @@ label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6
           </div>
           <div id="dash-list"><div style="padding:40px;text-align:center;color:#475569;font-size:13px">Loading…</div></div>
         </div>
+
+        <div class="post-table" style="margin-top:24px">
+          <div class="post-table-header">
+            <strong style="color:#fff;font-size:14px">Recent Leads</strong>
+            <button class="btn btn-ghost" style="padding:7px 16px;font-size:12px;color:#00ff66;border-color:#00df5940;background:#00df5914" onclick="show('leads')">View All Leads →</button>
+          </div>
+          <div id="dash-leads-list"><div style="padding:40px;text-align:center;color:#475569;font-size:13px">Loading leads…</div></div>
+        </div>
       </div>
 
       <!-- New Post -->
@@ -826,7 +834,7 @@ function show(name) {
     if (el) el.classList.toggle('active', k === name);
   });
   if (name === 'dash' || name === 'posts') loadPosts();
-  if (name === 'leads') loadLeads();
+  if (name === 'dash' || name === 'leads') loadLeads();
   if (name === 'offer') loadOfferPopup();
 }
 
@@ -869,9 +877,10 @@ function renderDash() {
       <p style="font-size:12px;color:#64748b;margin-bottom:16px">Click "New Post" in the sidebar to get started.</p>
       <button class="btn btn-green" onclick="show('new')">Create First Post</button>
     </div>`;
-    return;
+  } else {
+    el.innerHTML = posts.slice(0,5).map(rowHTML).join('');
   }
-  el.innerHTML = posts.slice(0,5).map(rowHTML).join('');
+  renderDashLeads();
 }
 
 // ─── All Posts render ─────────────────────────────────────────────────────
@@ -924,10 +933,56 @@ async function loadLeads() {
     leads = await r.json();
   } catch { leads = []; }
   renderLeads();
+  renderDashLeads();
   const el = document.getElementById('s-leads'); if (el) el.textContent = leads.length;
   const newCount = leads.filter(l => l.status === 'new').length;
   const badge = document.getElementById('leads-new-badge');
   if (badge) badge.style.display = newCount > 0 ? 'inline' : 'none';
+}
+
+function leadRowHTML(l) {
+  const date = new Date(l.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const time = new Date(l.createdAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const sc = STATUS_COLOR[l.status]||'#94a3b8'; const sl = STATUS_LABEL[l.status]||l.status;
+  const rev = REVENUE_LABEL[l.revenue]||l.revenue||'—';
+  return `<div class="post-row" style="flex-direction:column;gap:10px;align-items:stretch">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:#00df5918;border:1px solid #00df5940;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#00ff66;flex-shrink:0">${(l.name||'?').charAt(0).toUpperCase()}</div>
+        <div><div style="font-size:14px;font-weight:700;color:#fff">${l.name||'Unknown'}</div><div style="font-size:12px;color:#64748b">${l.email||'—'}${l.phone?' · '+l.phone:''}</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;background:${sc}20;color:${sc};border:1px solid ${sc}50">${sl}</span>
+        <select onchange="updateLeadStatus('${l.id}',this.value)" style="background:#111;border:1px solid #334155;border-radius:8px;padding:4px 8px;font-size:11px;color:#94a3b8;cursor:pointer">
+          <option value="">Change Status…</option>
+          <option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="lost">Lost</option>
+        </select>
+        <button onclick="deleteLead('${l.id}')" style="background:#ef444420;border:1px solid #ef444440;color:#ef4444;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer">Delete</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:10px;background:#0a0f0b;border-radius:10px;border:1px solid #1e2d20">
+      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Website</div><a href="${l.website||'#'}" target="_blank" style="font-size:12px;color:#00df59;word-break:break-all">${l.website||'—'}</a></div>
+      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Monthly Revenue</div><div style="font-size:12px;color:#e2e8f0">${rev}</div></div>
+      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Services</div><div style="font-size:11px;color:#94a3b8">${l.services||'—'}</div></div>
+      <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Received</div><div style="font-size:12px;color:#e2e8f0">${date} ${time}</div></div>
+      ${l.notes?`<div style="grid-column:1/-1"><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Notes</div><div style="font-size:12px;color:#94a3b8">${l.notes}</div></div>`:''}
+    </div>
+  </div>`;
+}
+
+function renderDashLeads() {
+  const el = document.getElementById('dash-leads-list');
+  if (!el) return;
+  if (!leads || leads.length === 0) {
+    el.innerHTML = `<div style="padding:48px;text-align:center">
+      <div style="font-size:40px;margin-bottom:12px">📥</div>
+      <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:8px">No leads yet</p>
+      <p style="font-size:12px;color:#64748b">When visitors fill the audit or contact form, they will appear here.</p>
+    </div>`;
+    return;
+  }
+  const recentLeads = [...leads].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
+  el.innerHTML = recentLeads.map(leadRowHTML).join('');
 }
 
 function renderLeads() {
@@ -941,35 +996,7 @@ function renderLeads() {
     el.innerHTML = `<div style="padding:48px;text-align:center"><div style="font-size:40px;margin-bottom:12px">📥</div><p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:8px">No leads yet</p><p style="font-size:12px;color:#64748b">When visitors fill the audit form on your website, they appear here.</p></div>`;
     return;
   }
-  el.innerHTML = leads.map(l => {
-    const date = new Date(l.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-    const time = new Date(l.createdAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-    const sc = STATUS_COLOR[l.status]||'#94a3b8'; const sl = STATUS_LABEL[l.status]||l.status;
-    const rev = REVENUE_LABEL[l.revenue]||l.revenue||'—';
-    return `<div class="post-row" style="flex-direction:column;gap:10px;align-items:stretch">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <div style="width:36px;height:36px;border-radius:50%;background:#00df5918;border:1px solid #00df5940;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#00ff66;flex-shrink:0">${(l.name||'?').charAt(0).toUpperCase()}</div>
-          <div><div style="font-size:14px;font-weight:700;color:#fff">${l.name||'Unknown'}</div><div style="font-size:12px;color:#64748b">${l.email||'—'}${l.phone?' · '+l.phone:''}</div></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;background:${sc}20;color:${sc};border:1px solid ${sc}50">${sl}</span>
-          <select onchange="updateLeadStatus('${l.id}',this.value)" style="background:#111;border:1px solid #334155;border-radius:8px;padding:4px 8px;font-size:11px;color:#94a3b8;cursor:pointer">
-            <option value="">Change Status…</option>
-            <option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="lost">Lost</option>
-          </select>
-          <button onclick="deleteLead('${l.id}')" style="background:#ef444420;border:1px solid #ef444440;color:#ef4444;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer">Delete</button>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:10px;background:#0a0f0b;border-radius:10px;border:1px solid #1e2d20">
-        <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Website</div><a href="${l.website||'#'}" target="_blank" style="font-size:12px;color:#00df59;word-break:break-all">${l.website||'—'}</a></div>
-        <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Monthly Revenue</div><div style="font-size:12px;color:#e2e8f0">${rev}</div></div>
-        <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Services</div><div style="font-size:11px;color:#94a3b8">${l.services||'—'}</div></div>
-        <div><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Received</div><div style="font-size:12px;color:#e2e8f0">${date} ${time}</div></div>
-        ${l.notes?`<div style="grid-column:1/-1"><div style="font-size:9px;color:#475569;text-transform:uppercase;margin-bottom:2px">Notes</div><div style="font-size:12px;color:#94a3b8">${l.notes}</div></div>`:''}
-      </div>
-    </div>`;
-  }).join('');
+  el.innerHTML = leads.map(leadRowHTML).join('');
 }
 
 async function updateLeadStatus(id, status) {
