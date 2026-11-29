@@ -235,3 +235,17 @@ input[type="range"]::-moz-range-thumb {
 .modal-overlay.active .modal-content {
   transform: scale(1) translateY(0);
 }
+
+/* Left-to-Right Reverse Marquee */
+@keyframes marqueeScrollReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollReverse 40s linear infinite;
+}
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
