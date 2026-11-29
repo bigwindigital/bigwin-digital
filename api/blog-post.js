@@ -1,5 +1,5 @@
 ﻿// Vercel Serverless Function — /blogs/:slug
-// Renders individual blog post as a full HTML page
+// Renders individual blog post as a full HTML page with JSON-LD Schema & FAQ Accordion
 
 const BIN_ID  = process.env.JSONBIN_BIN_ID;
 const API_KEY = process.env.JSONBIN_API_KEY;
@@ -26,6 +26,145 @@ async function readPosts() {
   return [];
 }
 
+function compileJsonLd(post) {
+  const base = 'https://bigwin-digital.vercel.app';
+  const url = `${base}/blogs/${post.slug}`;
+  const title = post.title || 'Blog Post';
+  const author = post.author || 'Bigwin Digital';
+  const date = post.createdAt ? new Date(post.createdAt).toISOString() : new Date().toISOString();
+  const schema = post.schema || {};
+  const types = schema.types || { article: true, breadcrumb: true, faq: true, organization: true, image: true };
+
+  const blocks = [];
+
+  // 1. Article / BlogPosting
+  if (types.article !== false) {
+    const art = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description: post.excerpt || '',
+      url: url,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      author: {
+        '@type': 'Person',
+        name: author
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Bigwin Digital',
+        url: base,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${base}/assets/bigwin-logo.jpg`
+        }
+      },
+      datePublished: date,
+      dateModified: date
+    };
+    if (types.image !== false) {
+      art.image = `${base}/assets/bigwin-logo.jpg`;
+    }
+    blocks.push(art);
+  }
+
+  // 2. Breadcrumbs
+  if (types.breadcrumb !== false) {
+    let breadcrumbs = schema.breadcrumbs;
+    if (!breadcrumbs || !breadcrumbs.length) {
+      breadcrumbs = [
+        { name: 'Home', url: base },
+        { name: 'Blog', url: `${base}/blog.html` },
+        { name: title, url: url }
+      ];
+    }
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((bc, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: bc.name,
+        item: bc.url
+      }))
+    });
+  }
+
+  // 3. Organization
+  if (types.organization !== false) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Bigwin Digital',
+      url: base,
+      logo: `${base}/assets/bigwin-logo.jpg`,
+      description: 'DTC & E-Commerce Marketing Agency. Grand Your Brand Day.'
+    });
+  }
+
+  // 4. FAQPage
+  const faqs = (schema.faqs || []).filter(f => f && f.q && f.q.trim() && f.a && f.a.trim());
+  if (types.faq !== false && faqs.length > 0) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q.trim(),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a.trim()
+        }
+      }))
+    });
+  }
+
+  // 5. Custom JSON-LD
+  if (schema.custom && typeof schema.custom === 'string' && schema.custom.trim()) {
+    try {
+      const parsed = JSON.parse(schema.custom);
+      if (Array.isArray(parsed)) blocks.push(...parsed);
+      else blocks.push(parsed);
+    } catch (e) {}
+  }
+
+  return blocks;
+}
+
+function renderFaqAccordion(post) {
+  const schema = post.schema || {};
+  const faqs = (schema.faqs || []).filter(f => f && f.q && f.q.trim() && f.a && f.a.trim());
+  if (!faqs.length) return '';
+
+  const esc = (s) => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const items = faqs.map((faq, i) => `
+    <div class="bw-faq-card rounded-2xl border border-[#00df59]/20 bg-[#060c07]/80 backdrop-blur-sm overflow-hidden transition-all duration-200 hover:border-[#00df59]/50">
+      <button type="button" class="bw-faq-btn w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer transition-colors focus:outline-none" onclick="toggleFaqCard(this)">
+        <span class="font-heading text-base sm:text-lg font-bold text-white pr-4 leading-snug">${esc(faq.q.trim())}</span>
+        <span class="bw-faq-toggle flex-shrink-0 w-8 h-8 rounded-full bg-[#00df59]/10 border border-[#00df59]/30 text-[#00ff66] flex items-center justify-center font-mono text-xl transition-all duration-300 select-none">+</span>
+      </button>
+      <div class="bw-faq-content hidden px-5 pb-5 sm:px-6 sm:pb-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-zinc-800/80 pt-4">
+        ${esc(faq.a.trim()).replace(/\n/g, '<br>')}
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="mt-16 pt-10 border-t border-zinc-800">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00df59]/10 border border-[#00df59]/25 text-[#00ff66] text-xs font-bold uppercase tracking-wider mb-4">
+        Frequently Asked Questions
+      </div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-6">
+        Got Questions? <span class="text-gradient-green">We Have Answers.</span>
+      </h2>
+      <div class="space-y-4" id="faq-accordion-group">
+        ${items}
+      </div>
+    </div>
+  `;
+}
+
 module.exports = async function handler(req, res) {
   const slug = req.query.slug || req.url.replace('/blogs/', '').split('?')[0];
 
@@ -43,6 +182,8 @@ module.exports = async function handler(req, res) {
   const dateStr  = new Date(post.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const initials = (post.author || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
   const year     = new Date().getFullYear();
+  const jsonLd   = compileJsonLd(post);
+  const faqHtml  = renderFaqAccordion(post);
 
   const html = `<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -51,11 +192,17 @@ module.exports = async function handler(req, res) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${post.title} | Bigwin Digital</title>
   <meta name="description" content="${post.excerpt}">
+
+  <!-- Schema.org Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"><\/script>
-  <script>tailwind.config={theme:{extend:{colors:{brand:{black:'#000000',dark:'#080808',green:'#00df59',neon:'#00ff66'}},fontFamily:{heading:['Outfit','sans-serif'],sans:['Plus Jakarta Sans','sans-serif']}}}}<\/script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{black:'#000000',dark:'#080808',green:'#00df59',neon:'#00ff66'}},fontFamily:{heading:['Outfit','sans-serif'],sans:['Plus Jakarta Sans','sans-serif']}}}}</script>
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .prose-blog h1{font-size:1.9em;font-weight:800;color:#fff;margin:1.2em 0 .5em;line-height:1.2}
@@ -120,7 +267,14 @@ module.exports = async function handler(req, res) {
         </div>
         ${post.result ? `<div class="ml-auto text-sm font-mono text-[#00df59] font-bold">${post.result}</div>` : ''}
       </div>
+
+      <!-- Article Content -->
       <div class="prose-blog text-sm sm:text-base">${post.content}</div>
+
+      <!-- FAQ Accordion -->
+      ${faqHtml}
+
+      <!-- Bottom CTA Banner -->
       <div class="mt-16 p-8 rounded-2xl bg-[#060a07] border border-[#00df59]/20 text-center">
         <h3 class="font-heading text-xl font-bold text-white mb-2">Ready to Grand Your Brand?</h3>
         <p class="text-slate-400 text-sm mb-6">Let's talk about how Bigwin Digital can grow your business.</p>
@@ -135,6 +289,31 @@ module.exports = async function handler(req, res) {
   <footer class="border-t border-[#00df59]/10 py-8 text-center text-xs text-slate-500">
     &copy; ${year} Bigwin Digital. Grand Your Brand Day.
   </footer>
+
+  <script>
+    function toggleFaqCard(btn) {
+      const card = btn.closest('.bw-faq-card');
+      const content = card.querySelector('.bw-faq-content');
+      const toggle = card.querySelector('.bw-faq-toggle');
+      const isCurrentlyOpen = !content.classList.contains('hidden');
+
+      // Smooth accordion behavior: close other FAQs in group
+      document.querySelectorAll('#faq-accordion-group .bw-faq-card').forEach(c => {
+        c.querySelector('.bw-faq-content').classList.add('hidden');
+        const t = c.querySelector('.bw-faq-toggle');
+        t.textContent = '+';
+        t.style.transform = 'rotate(0deg)';
+        c.style.borderColor = 'rgba(0, 223, 89, 0.2)';
+      });
+
+      if (!isCurrentlyOpen) {
+        content.classList.remove('hidden');
+        toggle.textContent = '−';
+        toggle.style.transform = 'rotate(90deg)';
+        card.style.borderColor = 'rgba(0, 223, 89, 0.6)';
+      }
+    }
+  </script>
 </body>
 </html>`;
 

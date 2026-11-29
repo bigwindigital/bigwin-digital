@@ -449,6 +449,12 @@ label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6
                 <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               </button>
 
+              <button type="button" class="tbtn" title="Import Document (.md, .txt, .html) — Auto-fetches Content & FAQs" onclick="document.getElementById('doc-file-input').click()" style="display:inline-flex;align-items:center;gap:4px;width:auto;padding:0 8px;font-size:11px;font-weight:700;color:#00ff66;background:rgba(0,223,89,0.08);border:1px solid rgba(0,223,89,0.3);border-radius:6px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                Import Doc
+              </button>
+              <input type="file" id="doc-file-input" accept=".txt,.md,.markdown,.html,.htm" style="display:none" onchange="handleDocImport(this)">
+
             </div>
             <!-- ── Editor Area ── -->
             <div id="editor" contenteditable="true" data-ph="Start writing your post… paste from Google Docs, Word or any website"></div>
@@ -683,7 +689,7 @@ label{display:block;font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:6
          <!-- FAQs -->
          <div style="border-bottom:1px solid #1e2920;">
            <button type="button" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none';this.querySelector('svg').style.transform=this.nextElementSibling.style.display==='none'?'rotate(0deg)':'rotate(180deg)'" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:transparent;border:none;cursor:pointer;color:#fff;font-size:14px;font-weight:700;">
-             FAQs <span id="n-faq-count" style="display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;background:#1a2420;border:1px solid #1e2920;border-radius:999px;font-size:11px;color:#94a3b8;padding:0 5px;margin-right:4px;">0</span><svg width="16" height="16" fill="none" stroke="#94a3b8" viewBox="0 0 24 24" style="transition:transform .2s;transform:rotate(180deg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+             FAQs <span id="e-faq-count" style="display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;background:#1a2420;border:1px solid #1e2920;border-radius:999px;font-size:11px;color:#94a3b8;padding:0 5px;margin-right:4px;">0</span><svg width="16" height="16" fill="none" stroke="#94a3b8" viewBox="0 0 24 24" style="transition:transform .2s;transform:rotate(180deg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
            </button>
            <div id="e-faq-wrap" style="padding:14px 18px;padding-top:0;">
              <div id="e-faq-list" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -1067,12 +1073,31 @@ function escHtml(s) {
 
 // ── FAQs ───────────────────────────────────────────────────────────────────
 function addFaq(prefix) {
+  var wrap = document.getElementById(prefix + '-faq-wrap');
+  if (wrap && (wrap.style.display === 'none' || getComputedStyle(wrap).display === 'none')) {
+    wrap.style.display = 'block';
+    var svg = wrap.previousElementSibling ? wrap.previousElementSibling.querySelector('svg') : null;
+    if (svg) svg.style.transform = 'rotate(180deg)';
+  }
   schemaState[prefix].faqs.push({ q: '', a: '' });
   renderFaqs(prefix);
+  var cb = document.getElementById(prefix + '-st-faq');
+  if (cb) cb.checked = true;
+  autoGenerateSchema(prefix);
+  setTimeout(function() {
+    var list = document.getElementById(prefix + '-faq-list');
+    if (list && list.lastElementChild) {
+      var inp = list.lastElementChild.querySelector('input');
+      if (inp) inp.focus();
+    }
+  }, 50);
 }
 function removeFaq(prefix, idx) {
   schemaState[prefix].faqs.splice(idx, 1);
   renderFaqs(prefix);
+  var cb = document.getElementById(prefix + '-st-faq');
+  if (cb && schemaState[prefix].faqs.length === 0) cb.checked = false;
+  autoGenerateSchema(prefix);
 }
 function renderFaqs(prefix) {
   var list = document.getElementById(prefix + '-faq-list');
@@ -1092,10 +1117,131 @@ function renderFaqs(prefix) {
         '<span style="font-size:12px;font-weight:700;color:#94a3b8;">Question ' + (i+1) + '</span>' +
         '<button type="button" onclick="removeFaq(\'' + prefix + '\',' + i + ')" style="background:#1a0a0a;border:1px solid #3f1515;color:#ef4444;border-radius:7px;padding:4px 8px;font-size:12px;cursor:pointer;line-height:1;" title="Remove">&#128465;</button>' +
       '</div>' +
-      '<input class="field" placeholder="Question" value="' + escHtml(faq.q) + '" oninput="schemaState[\'' + prefix + '\'].faqs[' + i + '].q=this.value" style="margin-bottom:8px;border-radius:9px;">' +
-      '<textarea class="field" placeholder="Answer" rows="3" oninput="schemaState[\'' + prefix + '\'].faqs[' + i + '].a=this.value" style="border-radius:9px;resize:vertical;">' + escHtml(faq.a) + '</textarea>';
+      '<input class="field" placeholder="Question" value="' + escHtml(faq.q) + '" oninput="schemaState[\'' + prefix + '\'].faqs[' + i + '].q=this.value;autoGenerateSchema(\'' + prefix + '\')" style="margin-bottom:8px;border-radius:9px;">' +
+      '<textarea class="field" placeholder="Answer" rows="3" oninput="schemaState[\'' + prefix + '\'].faqs[' + i + '].a=this.value;autoGenerateSchema(\'' + prefix + '\')" style="border-radius:9px;resize:vertical;">' + escHtml(faq.a) + '</textarea>';
     list.appendChild(card);
   });
+}
+
+function parseFaqsFromHtml(html) {
+  if (!html) return [];
+  var tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  var extracted = [];
+
+  // Headings h1-h5
+  var headings = tmp.querySelectorAll('h1, h2, h3, h4, h5');
+  headings.forEach(function(h) {
+    var q = h.textContent.trim();
+    if (!q || q.length < 5) return;
+    var isQuestion = q.endsWith('?') || /^(what|how|why|when|where|which|who|can|does|do|is|are|will|should|could|would)\b/i.test(q) || /^q\s*[:.-]/i.test(q);
+    if (!isQuestion) return;
+    var next = h.nextElementSibling;
+    var a = '';
+    while (next && !['H1','H2','H3','H4','H5'].includes(next.tagName)) {
+      a += next.textContent.trim() + ' ';
+      next = next.nextElementSibling;
+    }
+    a = a.trim();
+    if (a) {
+      extracted.push({ q: q.replace(/^q\s*[:.-]\s*/i, '').trim(), a: a });
+    }
+  });
+
+  // Paragraph patterns (Q: ... A: ...)
+  if (!extracted.length) {
+    var paras = tmp.querySelectorAll('p, div, li');
+    paras.forEach(function(p) {
+      var text = p.innerHTML;
+      var m = text.match(/(?:<strong>|<b>)?\s*(?:Q(?:uestion)?\s*[\d]*\s*[:.-])\s*([^<]+?)(?:<\/strong>|<\/b>)?\s*(?:<br\s*\/?>|\n)?\s*(?:<strong>|<b>)?\s*(?:A(?:nswer)?\s*[:.-])\s*([^<]+?)(?:<\/strong>|<\/b>)?(?=$|<br|<\/p)/i);
+      if (m && m[1] && m[2]) {
+        extracted.push({ q: m[1].replace(/<[^>]+>/g, '').trim(), a: m[2].replace(/<[^>]+>/g, '').trim() });
+      }
+    });
+  }
+
+  var seen = new Set();
+  return extracted.filter(function(it) {
+    var k = it.q.toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+function extractFaqsFromEditor(prefix) {
+  var html = '';
+  if (prefix === 'n') {
+    var ed = document.getElementById('editor');
+    html = ed ? ed.innerHTML : '';
+  } else {
+    var ed = document.getElementById('e-content');
+    html = ed ? ed.value : '';
+  }
+  if (!html || !html.trim()) {
+    toast('Please enter or paste article content first to extract FAQs', true);
+    return;
+  }
+  var extracted = parseFaqsFromHtml(html);
+  if (!extracted.length) {
+    toast('No FAQ questions detected in content (e.g. headings with ? or Q: ...)', true);
+    return;
+  }
+  schemaState[prefix].faqs = extracted;
+  var wrap = document.getElementById(prefix + '-faq-wrap');
+  if (wrap) {
+    wrap.style.display = 'block';
+    var svg = wrap.previousElementSibling ? wrap.previousElementSibling.querySelector('svg') : null;
+    if (svg) svg.style.transform = 'rotate(180deg)';
+  }
+  renderFaqs(prefix);
+  var cb = document.getElementById(prefix + '-st-faq');
+  if (cb) cb.checked = true;
+  autoGenerateSchema(prefix);
+  toast('⚡ Extracted ' + extracted.length + ' FAQ(s) from article content!');
+}
+
+function handleDocImport(input) {
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var text = e.target.result;
+    var editor = document.getElementById('editor');
+    if (!editor) return;
+
+    if (file.name.endsWith('.html') || file.name.endsWith('.htm')) {
+      editor.innerHTML = text;
+    } else {
+      var html = text
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
+        .replace(/\*(.*)\*/gim, '<em>$1</em>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/\n/g, '<br>');
+      editor.innerHTML = '<p>' + html + '</p>';
+    }
+
+    var fTitle = document.getElementById('f-title');
+    if (fTitle && !fTitle.value.trim()) {
+      var h = editor.querySelector('h1, h2');
+      if (h) {
+        fTitle.value = h.textContent.trim();
+        var fSlug = document.getElementById('f-slug');
+        if (fSlug && !fSlug.dataset.edited) {
+          fSlug.value = fTitle.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        }
+      }
+    }
+
+    extractFaqsFromEditor('n');
+    autoGenerateSchema('n');
+    toast('📄 Document imported! Content & Schema auto-fetched.');
+    input.value = '';
+  };
+  reader.readAsText(file);
 }
 
 // ── Breadcrumbs ─────────────────────────────────────────────────────────────
@@ -1375,34 +1521,18 @@ function autoGenerateSchema(prefix) {
 }
 
 // ── Auto-extract FAQs from editor HTML ──────────────────────────────────────
-// Finds <h3>...</h3> followed by <p>...</p> and treats them as Q&A pairs
 function autoExtractFaqs(prefix, html) {
   if (schemaState[prefix].faqs.length) return; // Don't overwrite manually added FAQs
-  var tmp = document.createElement('div');
-  tmp.innerHTML = html;
-  var extracted = [];
-  var headings = tmp.querySelectorAll('h2, h3, h4');
-  headings.forEach(function(h) {
-    var q = h.textContent.trim();
-    if (!q || q.length < 5) return;
-    // Only treat as FAQ if heading text ends with ? or looks like a question
-    if (!q.endsWith('?') && !/^(what|how|why|when|where|which|who|can|does|is|are|will|should)/i.test(q)) return;
-    var next = h.nextElementSibling;
-    var a = '';
-    while (next && !['H2','H3','H4'].includes(next.tagName)) {
-      a += next.textContent.trim() + ' ';
-      next = next.nextElementSibling;
-    }
-    a = a.trim();
-    if (a) extracted.push({ q: q, a: a });
-  });
+  var extracted = parseFaqsFromHtml(html);
   if (extracted.length) {
     schemaState[prefix].faqs = extracted;
     renderFaqs(prefix);
+    var cb = document.getElementById(prefix + '-st-faq');
+    if (cb) cb.checked = true;
   }
 }
 
-// ── Init watchers for new post form ────────────────────────────────────────
+// ── Init watchers for form fields & content ─────────────────────────────────
 function initSchemaWatchers(prefix) {
   var titleId  = prefix === 'n' ? 'f-title'  : 'e-title';
   var authorId = prefix === 'n' ? 'f-author' : 'e-author';
@@ -1413,12 +1543,30 @@ function initSchemaWatchers(prefix) {
     if (el) el.addEventListener('input', function() { autoGenerateSchema(prefix); });
   });
 
-  // Watch the rich text editor (new post only via MutationObserver)
+  // Watch editor inputs and paste
   if (prefix === 'n') {
     var editor = document.getElementById('editor');
     if (editor) {
       var obs = new MutationObserver(function() { autoGenerateSchema('n'); });
       obs.observe(editor, { childList: true, subtree: true, characterData: true });
+      editor.addEventListener('input', function() { autoGenerateSchema('n'); });
+      editor.addEventListener('paste', function() {
+        setTimeout(function() {
+          autoExtractFaqs('n', editor.innerHTML);
+          autoGenerateSchema('n');
+        }, 150);
+      });
+    }
+  } else {
+    var eContent = document.getElementById('e-content');
+    if (eContent) {
+      eContent.addEventListener('input', function() { autoGenerateSchema('e'); });
+      eContent.addEventListener('paste', function() {
+        setTimeout(function() {
+          autoExtractFaqs('e', eContent.value);
+          autoGenerateSchema('e');
+        }, 150);
+      });
     }
   }
 
