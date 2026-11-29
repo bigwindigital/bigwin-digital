@@ -10,17 +10,17 @@
 (function () {
   // ── Timed Popup Lead Form ─────────────────────────────────────────────
   var popupScript = document.createElement('script');
-  popupScript.src = 'js/popup-lead.js';
+  popupScript.src = '/js/popup-lead.js';
   document.head.appendChild(popupScript);
 
   // ── WhatsApp Expert CTA Popup (toast, 8s delay) ───────────────────────
   var waCtaScript = document.createElement('script');
-  waCtaScript.src = 'js/whatsapp-cta-popup.js';
+  waCtaScript.src = '/js/whatsapp-cta-popup.js';
   document.head.appendChild(waCtaScript);
 
   // ── Offer Image Popup (15s delay, admin-controlled) ────────────────────
   var offerScript = document.createElement('script');
-  offerScript.src = 'js/offer-popup.js';
+  offerScript.src = '/js/offer-popup.js';
   document.head.appendChild(offerScript);
 
   // ── WhatsApp Floating Button ───────────────────────────────────────────
@@ -55,7 +55,7 @@
   // Appends footer.html directly to <body> — no placeholder div needed.
   // Every page that loads this script gets the footer automatically.
   document.addEventListener('DOMContentLoaded', function () {
-    fetch('footer.html')
+    fetch('/footer.html')
       .then(r => r.text())
       .then(html => {
         // Replace #site-footer placeholder if present, else append to body
@@ -75,7 +75,7 @@
   const placeholder = document.getElementById('site-header');
   if (!placeholder) return;
 
-  fetch('header.html')
+  fetch('/header.html')
     .then(r => r.text())
     .then(html => {
       placeholder.outerHTML = html;
