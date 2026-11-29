@@ -293,7 +293,7 @@ function initCaseStudyFilters() {
 }
 
 /* ==========================================================================
-   5. Interactive Discovery Call Scheduler
+   5. Interactive Discovery Call Scheduler (IST Timezone & Dynamic Days)
    ========================================================================== */
 function initCalendarScheduler() {
   const dayButtons = document.querySelectorAll('[data-calendar-day]');
@@ -303,41 +303,163 @@ function initCalendarScheduler() {
   const bookingSuccessEl = document.getElementById('booking-confirmed-card');
   const bookingInterfaceEl = document.getElementById('booking-calendar-card');
 
-  let selectedDay = 'Tomorrow';
-  let selectedTime = '02:00 PM EST';
+  if (!dayButtons.length || !slotButtons.length) return;
 
+  // 1. Precise IST Date calculation (Asia/Kolkata = UTC+5:30)
+  function getNowIST() {
+    try {
+      const istStr = new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+      return new Date(istStr);
+    } catch (e) {
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      return new Date(utc + (330 * 60000));
+    }
+  }
+
+  const nowIST = getNowIST();
+  const day0 = new Date(nowIST);
+  const day1 = new Date(nowIST); day1.setDate(day1.getDate() + 1);
+  const day2 = new Date(nowIST); day2.setDate(day2.getDate() + 2);
+
+  const day0Weekday = day0.toLocaleDateString('en-US', { weekday: 'long' });
+  const day1Weekday = day1.toLocaleDateString('en-US', { weekday: 'long' });
+  const day2Weekday = day2.toLocaleDateString('en-US', { weekday: 'long' });
+
+  // 2. Make "In 2 Days" dynamic as per the day (fixes hardcoded "Friday")
+  const day2Btn = document.getElementById('cal-day-2') || dayButtons[2];
+  if (day2Btn) {
+    day2Btn.setAttribute('data-calendar-day', day2Weekday);
+    const spans = day2Btn.querySelectorAll('span');
+    if (spans[0]) spans[0].textContent = 'In 2 Days';
+    if (spans[1]) spans[1].textContent = day2Weekday;
+  }
+
+  // Count available slots for Today in IST
+  let todayRemainingSlots = 0;
+  slotButtons.forEach(btn => {
+    const h = parseInt(btn.getAttribute('data-hour') || '0', 10);
+    const m = parseInt(btn.getAttribute('data-minute') || '0', 10);
+    const isPast = (nowIST.getHours() > h) || (nowIST.getHours() === h && nowIST.getMinutes() >= m);
+    if (!isPast) todayRemainingSlots++;
+  });
+
+  const day0Btn = document.getElementById('cal-day-0') || dayButtons[0];
+  if (day0Btn) {
+    day0Btn.setAttribute('data-calendar-day', 'Today');
+    const spans = day0Btn.querySelectorAll('span');
+    if (spans[1]) {
+      spans[1].textContent = todayRemainingSlots > 0 ? (todayRemainingSlots + ' Slots') : 'No Slots';
+    }
+  }
+
+  // Set default selection (Tomorrow is popular & always has full slots; or Today if slots remain)
+  let selectedDay = 'Tomorrow';
+  let selectedTime = '10:30 AM IST';
+
+  function updateSlotDisplay() {
+    if (selectedDetailsEl) {
+      selectedDetailsEl.textContent = selectedDay + ' at ' + selectedTime;
+    }
+  }
+
+  // 3. Disable past IST time slots for Today
+  function refreshSlotsAvailability() {
+    const isToday = selectedDay === 'Today';
+    let firstAvailableSlot = null;
+    let selectedSlotStillValid = false;
+
+    slotButtons.forEach(btn => {
+      const slotTime = btn.getAttribute('data-time-slot');
+      const h = parseInt(btn.getAttribute('data-hour') || '0', 10);
+      const m = parseInt(btn.getAttribute('data-minute') || '0', 10);
+      const isPast = isToday && ((nowIST.getHours() > h) || (nowIST.getHours() === h && nowIST.getMinutes() >= m));
+
+      if (isPast) {
+        // Disabled: unclickable, greyed out, line-through
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+        btn.classList.add('opacity-30', 'pointer-events-none', 'line-through');
+        btn.classList.remove('hover:border-[#00df59]/40', 'bg-[#00df59]', 'text-black', 'font-bold');
+        btn.classList.add('border-zinc-800', 'bg-zinc-900', 'text-zinc-500');
+        btn.title = 'This slot has already passed for today in IST';
+      } else {
+        // Available: fully clickable
+        btn.disabled = false;
+        btn.removeAttribute('aria-disabled');
+        btn.classList.remove('opacity-30', 'pointer-events-none', 'line-through');
+        btn.classList.add('hover:border-[#00df59]/40');
+        btn.title = '';
+        if (!firstAvailableSlot) firstAvailableSlot = slotTime;
+        if (slotTime === selectedTime) selectedSlotStillValid = true;
+      }
+    });
+
+    // Auto-select first available slot if previous selection is now disabled
+    if (!selectedSlotStillValid && firstAvailableSlot) {
+      selectedTime = firstAvailableSlot;
+    } else if (!selectedSlotStillValid && !firstAvailableSlot) {
+      selectedTime = 'No slots available';
+    }
+
+    // Refresh button active highlights
+    slotButtons.forEach(b => {
+      const slotTime = b.getAttribute('data-time-slot');
+      if (slotTime === selectedTime && !b.disabled) {
+        b.classList.add('bg-[#00df59]', 'text-black', 'font-bold');
+        b.classList.remove('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
+      } else if (!b.disabled) {
+        b.classList.remove('bg-[#00df59]', 'text-black', 'font-bold');
+        b.classList.add('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
+      }
+    });
+
+    updateSlotDisplay();
+  }
+
+  // Day buttons click handler
   dayButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       dayButtons.forEach(b => {
-        b.classList.remove('border-green-500', 'bg-green-950/40', 'text-green-400');
+        b.classList.remove('border-[#00df59]', 'bg-green-950/40', 'text-green-400');
         b.classList.add('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+        const s = b.querySelectorAll('span');
+        if (s[0]) s[0].className = 'block text-slate-400';
+        if (s[1]) s[1].className = 'block font-bold text-sm text-white mt-1';
       });
-      btn.classList.add('border-green-500', 'bg-green-950/40', 'text-green-400');
+
+      btn.classList.add('border-[#00df59]', 'bg-green-950/40', 'text-green-400');
       btn.classList.remove('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+      const spans = btn.querySelectorAll('span');
+      if (spans[0]) spans[0].className = 'block text-green-300';
+      if (spans[1]) spans[1].className = 'block font-bold text-sm text-[#00ff66] mt-1';
+
       selectedDay = btn.getAttribute('data-calendar-day');
-      updateSlotDisplay();
+      refreshSlotsAvailability();
     });
   });
 
+  // Slot buttons click handler
   slotButtons.forEach(btn => {
     btn.addEventListener('click', () => {
+      if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
       slotButtons.forEach(b => {
-        b.classList.remove('bg-green-500', 'text-black', 'font-bold');
-        b.classList.add('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
+        if (!b.disabled) {
+          b.classList.remove('bg-[#00df59]', 'text-black', 'font-bold');
+          b.classList.add('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
+        }
       });
-      btn.classList.add('bg-green-500', 'text-black', 'font-bold');
-      btn.classList.remove('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
+      btn.classList.add('bg-[#00df59]', 'text-black', 'font-bold');
+      btn.classList.remove('bg-zinc-900', 'text-slate-300', 'border-zinc-800');
       selectedTime = btn.getAttribute('data-time-slot');
       updateSlotDisplay();
     });
   });
 
-  function updateSlotDisplay() {
-    if (selectedDetailsEl) {
-      selectedDetailsEl.textContent = `${selectedDay} at ${selectedTime}`;
-    }
-  }
+  // Initial slot setup
+  refreshSlotsAvailability();
 
+  // Booking confirm submission
   if (bookingConfirmBtn && bookingSuccessEl && bookingInterfaceEl) {
     bookingConfirmBtn.addEventListener('click', async () => {
       const emailInput = document.getElementById('booking-email-input');
@@ -351,6 +473,11 @@ function initCalendarScheduler() {
         return;
       }
 
+      if (selectedTime === 'No slots available') {
+        alert('Please choose an available day and time slot.');
+        return;
+      }
+
       const originalBtnHTML = bookingConfirmBtn.innerHTML;
       bookingConfirmBtn.disabled = true;
       bookingConfirmBtn.innerHTML = '<span>Scheduling Call...</span>';
@@ -360,8 +487,8 @@ function initCalendarScheduler() {
         email: (emailInput && emailInput.value.trim()) || '',
         website: (storeInput && storeInput.value.trim()) || '',
         source: 'Strategy Session',
-        sessionSlot: `${selectedDay} at ${selectedTime}`,
-        notes: `30-Min Strategy Call booked for ${selectedDay} at ${selectedTime}`,
+        sessionSlot: selectedDay + ' at ' + selectedTime,
+        notes: '30-Min Strategy Call booked for ' + selectedDay + ' at ' + selectedTime,
         status: 'new'
       };
 
@@ -378,7 +505,7 @@ function initCalendarScheduler() {
       bookingInterfaceEl.classList.add('hidden');
       bookingSuccessEl.classList.remove('hidden');
       const pill = document.getElementById('confirmed-datetime-pill');
-      if (pill) pill.textContent = `${selectedDay} at ${selectedTime}`;
+      if (pill) pill.textContent = selectedDay + ' at ' + selectedTime;
       bookingConfirmBtn.disabled = false;
       bookingConfirmBtn.innerHTML = originalBtnHTML;
     });
