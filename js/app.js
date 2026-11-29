@@ -15,6 +15,7 @@ if (typeof document !== 'undefined') {
     initFaqAccordion();
     initMobileMenu();
     initSocialProofToast();
+    initStatCounters();
   });
 } else {
   console.log('\n==================================================');
@@ -470,4 +471,89 @@ function initSocialProofToast() {
       toast.classList.add('dismissed', 'translate-y-24', 'opacity-0');
     });
   }
+}
+
+/* ==========================================================================
+   9. Running Number Stat Counter Animations
+   Smooth exponential ease-out counter that animates numbers on scroll into view
+   ========================================================================== */
+function initStatCounters() {
+  const elements = document.querySelectorAll('.stat-counter, [data-counter-target]');
+  if (!elements.length) return;
+
+  function parseStat(el) {
+    if (el.dataset.counterTarget) {
+      return {
+        target: parseFloat(el.dataset.counterTarget),
+        prefix: el.dataset.prefix || '',
+        suffix: el.dataset.suffix || '',
+        decimals: parseInt(el.dataset.decimals || (el.dataset.counterTarget.includes('.') ? el.dataset.counterTarget.split('.')[1].length : '0'), 10),
+        duration: parseInt(el.dataset.duration || '2000', 10)
+      };
+    }
+    const text = el.textContent.trim();
+    const m = text.match(/^([^\d.]*?)([\d]+(?:\.[\d]+)?)([^\d.]*)$/);
+    if (!m) return null;
+    const decimals = m[2].includes('.') ? m[2].split('.')[1].length : 0;
+    return {
+      target: parseFloat(m[2]),
+      prefix: m[1],
+      suffix: m[3],
+      decimals: decimals,
+      duration: 2000
+    };
+  }
+
+  const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+  function animate(el) {
+    if (el.dataset.counterDone === 'true') return;
+    el.dataset.counterDone = 'true';
+
+    const config = parseStat(el);
+    if (!config || isNaN(config.target)) return;
+
+    const { target, prefix, suffix, decimals, duration } = config;
+    const startTime = performance.now();
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutExpo(progress);
+      const current = target * eased;
+
+      el.textContent = prefix + (decimals > 0 ? current.toFixed(decimals) : Math.round(current)) + suffix;
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = prefix + (decimals > 0 ? target.toFixed(decimals) : target) + suffix;
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animate(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    elements.forEach(el => observer.observe(el));
+  } else {
+    elements.forEach(el => animate(el));
+  }
+}
+
+// Also trigger immediately if document already loaded
+if (typeof document !== 'undefined' && document.readyState !== 'loading') {
+  initStatCounters();
 }
