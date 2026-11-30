@@ -294,8 +294,7 @@ function renderFaqAccordion(post) {
           </div>
         </div>
 
-        <a href="/#industries" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">Industries</a>
-      <a href="/about" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">About Us</a>
+        <a href="/about" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">About Us</a>
         <a href="/blog" class="nav-link text-sm lg:text-base font-semibold text-[#00ff66] border-b-2 border-[#00ff66] pb-1 transition-colors">Blog</a>
         <a href="/pricing" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">Pricing</a>
         <a href="/contact" class="nav-link text-sm lg:text-base font-semibold text-slate-200 hover:text-[#00ff66] transition-colors">Contact</a>
@@ -359,8 +358,7 @@ function renderFaqAccordion(post) {
         <a href="/social-media-optimisation" class="mobile-nav-link text-sm hover:text-[#00ff66]">Social Media Optimisation</a>
         <a href="/performance-marketing" class="mobile-nav-link text-sm hover:text-[#00ff66]">Performance Marketing</a>
       </div>
-      <a href="/#industries" class="mobile-nav-link text-lg hover:text-[#00ff66] pt-2">Industries We Serve</a>
-    <a href="/about" class="mobile-nav-link text-lg hover:text-[#00ff66] pt-2">About Us</a>
+      <a href="/about" class="mobile-nav-link text-lg hover:text-[#00ff66] pt-2">About Us</a>
       <a href="/blog" class="mobile-nav-link text-lg text-[#00ff66] font-bold">Blog &amp; Insights</a>
       <a href="/pricing" class="mobile-nav-link text-lg hover:text-[#00ff66]">Pricing Packages</a>
       <a href="/contact" class="mobile-nav-link text-lg hover:text-[#00ff66]">Contact</a>
