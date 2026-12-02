@@ -15,6 +15,7 @@
 const http = require('http');
 const fs   = require('fs');
 const path = require('path');
+const { buildSitemapXml } = require('./lib/sitemap-builder');
 
 const PORT       = process.env.PORT || 3000;
 const PUBLIC_DIR = __dirname;
@@ -99,7 +100,9 @@ const MIME_TYPES = {
   '.gif':  'image/gif',
   '.svg':  'image/svg+xml',
   '.ico':  'image/x-icon',
-  '.webp': 'image/webp'
+  '.webp': 'image/webp',
+  '.xml':  'application/xml; charset=utf-8',
+  '.txt':  'text/plain; charset=utf-8'
 };
 
 // ── server ─────────────────────────────────────────────────────────────────
@@ -116,6 +119,21 @@ const server = http.createServer(async (req, res) => {
       'Access-Control-Allow-Headers': 'Content-Type'
     });
     return res.end();
+  }
+
+  // ── Dynamic Sitemap (/sitemap.xml) ────────────────────────────────────────
+  if (url === '/sitemap.xml' && (method === 'GET' || method === 'HEAD')) {
+    const host = req.headers.host || `localhost:${PORT}`;
+    const xml = buildSitemapXml({
+      rootDir: PUBLIC_DIR,
+      posts: readPosts(),
+      baseUrl: `http://${host}`
+    });
+    res.writeHead(200, {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'no-cache, no-store, must-revalidate'
+    });
+    return res.end(method === 'HEAD' ? undefined : xml);
   }
 
   // ── API routes ────────────────────────────────────────────────────────────
@@ -494,6 +512,7 @@ function renderFooter(year) {
         <div class="flex items-center gap-6">
           <a href="#" class="hover:text-slate-400">Privacy Policy</a>
           <a href="#" class="hover:text-slate-400">Terms of Service</a>
+          <a href="/sitemap.xml" class="hover:text-slate-400">Sitemap</a>
         </div>
       </div>
     </div>
@@ -782,7 +801,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   // ── Static file serving ───────────────────────────────────────────────────
 
   let reqPath = url;
-  if (reqPath === '/' || reqPath === '') reqPath = '/';
+  if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
 
   let filePath = path.join(PUBLIC_DIR, reqPath);
   let ext      = path.extname(filePath).toLowerCase();
@@ -807,7 +826,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     } else {
       // For blog: inject posts as a server-side variable so they
       // appear instantly without waiting for the fetch to complete
-      if (reqPath === '/blog' || reqPath === '/blog') {
+      if (reqPath === '/blog' || reqPath === '/blog.html') {
         const posts = readPosts().filter(p => p.status !== 'draft');
         const injection = `<script>window.__INJECTED_POSTS__ = ${JSON.stringify(posts)};</script>`;
         let html = content.toString('utf-8');

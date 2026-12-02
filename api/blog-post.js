@@ -406,6 +406,7 @@ function renderFooter(year) {
         <div class="flex items-center gap-6">
           <a href="#" class="hover:text-slate-400">Privacy Policy</a>
           <a href="#" class="hover:text-slate-400">Terms of Service</a>
+          <a href="/sitemap.xml" class="hover:text-slate-400">Sitemap</a>
         </div>
       </div>
     </div>
