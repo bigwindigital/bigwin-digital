@@ -44,7 +44,7 @@
   </script>
   
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body class="bg-[#000000] text-slate-100 font-sans antialiased overflow-x-hidden relative bg-cyber-grid">
 
@@ -65,7 +65,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 text-center relative">
       
       <!-- Availability Badge -->
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#00df59]/10 border border-[#00df59]/25 mb-6 backdrop-blur-md">
+      <div class="hero-anim-badge inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#00df59]/10 border border-[#00df59]/25 mb-6 backdrop-blur-md">
         <span class="w-2 h-2 rounded-full bg-[#00ff66] pulse-green-dot"></span>
         <span class="text-xs font-semibold tracking-wide text-green-300 uppercase">
           Bigwin Digital &bull; Accepting Q1/Q2 DTC & E-Commerce Partners
@@ -74,29 +74,44 @@
 
       <!-- Tagline Accent Badge -->
       <div class="mb-5 flex justify-center">
-        <div class="brand-tagline-wrapper text-sm sm:text-base font-heading font-bold text-white tracking-wider uppercase">
-          <span class="text-[#00df59] font-black">Grand</span> Your Brand Day.
+        <div class="brand-tagline-wrapper hero-anim-tagline text-sm sm:text-base font-heading font-bold text-white tracking-wider uppercase">
+          <span class="text-[#00df59] font-black hero-grand-glow">Grand</span> Your Brand Day.
         </div>
       </div>
 
       <!-- Main Headline -->
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-heading font-black tracking-tight text-white max-w-5xl mx-auto leading-[1.12]">
-        We Scale E-Commerce Brands to 
-        <span class="text-gradient-green block sm:inline">8-Figure Revenue</span> 
-        Engines.
+      <h1 class="text-[34px] sm:text-6xl lg:text-7xl font-heading font-black tracking-tight text-white max-w-5xl mx-auto leading-[1.12]">
+        <span class="hero-line-1 block">We Scale E-Commerce Brands</span>
+        <span class="hero-line-2 block mt-1 sm:mt-0">
+          to
+          <span class="relative inline-block">
+            <span class="text-gradient-green-animated font-black">8-Figure Revenue</span>
+            <svg class="block absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-3 pointer-events-none" viewBox="0 0 320 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path class="hero-underline-path" d="M2 8.5C80 2.5 220 2.5 318 8.5" stroke="url(#hero-line-grad)" stroke-width="3.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="hero-line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00df59" stop-opacity="0.25"/>
+                  <stop offset="50%" stop-color="#00ff66"/>
+                  <stop offset="100%" stop-color="#00df59" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          Engines.
+        </span>
       </h1>
 
       <!-- Subheadline -->
-      <p class="mt-6 text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
+      <p class="hero-anim-sub mt-7 text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
         Full-service digital growth execution for ambitious direct-to-consumer founders: 
-        <span class="text-[#00df59] font-medium">High-Converting Website Development</span>, 
-        <span class="text-[#00df59] font-medium">Google & Meta Performance Ads</span>, 
-        <span class="text-[#00df59] font-medium">Organic SEO Domination</span>, and 
-        <span class="text-[#00df59] font-medium">Viral Social Media Optimization</span>.
+        <span class="hero-pillar hero-pillar-1 text-[#00df59] font-medium">High-Converting Website Development</span>, 
+        <span class="hero-pillar hero-pillar-2 text-[#00df59] font-medium">Google & Meta Performance Ads</span>, 
+        <span class="hero-pillar hero-pillar-3 text-[#00df59] font-medium">Organic SEO Domination</span>, and 
+        <span class="hero-pillar hero-pillar-4 text-[#00df59] font-medium">Viral Social Media Optimization</span>.
       </p>
 
       <!-- Action Buttons -->
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+      <div class="hero-anim-cta mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
         <button data-open-audit-modal class="btn-neon w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold flex items-center justify-center gap-3 whitespace-nowrap">
           <span>Claim Free Growth Audit</span>
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -112,7 +127,7 @@
       </div>
 
       <!-- Trust Elements / Guarantee -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+      <div class="hero-anim-trust mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
         <div class="flex items-center gap-1.5 text-green-400">
           <svg class="w-4 h-4 text-[#00df59]" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>

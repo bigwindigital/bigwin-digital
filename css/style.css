@@ -249,3 +249,192 @@ input[type="range"]::-moz-range-thumb {
 .marquee-track-reverse:hover {
   animation-play-state: paused;
 }
+
+/* ==========================================================================
+   Hero Typography & Choreography Animations
+   ========================================================================== */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroTextShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes heroNeonBreathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(0, 223, 89, 0.22));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(0, 255, 102, 0.55));
+  }
+}
+
+@keyframes taglineLineExpand {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  100% {
+    width: 28px;
+    opacity: 1;
+  }
+}
+
+@keyframes drawHeroUnderline {
+  0% {
+    stroke-dashoffset: 340;
+    opacity: 0.3;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes heroUnderlinePulse {
+  0%, 100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 4px rgba(0, 223, 89, 0.3));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(0, 255, 102, 0.75));
+  }
+}
+
+@keyframes pillarSpotlight {
+  0%, 28%, 100% {
+    color: #00df59;
+    border-bottom-color: rgba(0, 255, 102, 0);
+    text-shadow: none;
+  }
+  6%, 22% {
+    color: #86efac;
+    border-bottom-color: rgba(0, 255, 102, 0.85);
+    text-shadow: 0 0 14px rgba(0, 255, 102, 0.5);
+  }
+}
+
+@keyframes grandWordGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(0, 223, 89, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 255, 102, 0.7);
+  }
+}
+
+.hero-anim-badge {
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.hero-anim-tagline {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.hero-anim-tagline::before,
+.hero-anim-tagline::after {
+  animation: taglineLineExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.hero-grand-glow {
+  animation: grandWordGlow 3s ease-in-out infinite;
+}
+
+.hero-line-1 {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.hero-line-2 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+}
+
+.hero-anim-sub {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+.hero-anim-cta {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.62s both;
+}
+
+.hero-anim-trust {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.74s both;
+}
+
+.text-gradient-green-animated {
+  background: linear-gradient(
+    110deg,
+    #00df59 0%,
+    #00ff66 20%,
+    #ffffff 38%,
+    #00ff66 56%,
+    #10b981 78%,
+    #00df59 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    heroTextShimmer 4.5s linear infinite,
+    heroNeonBreathe 3.2s ease-in-out infinite;
+}
+
+.hero-underline-path {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation:
+    drawHeroUnderline 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards,
+    heroUnderlinePulse 3.2s ease-in-out 1.6s infinite;
+}
+
+.hero-pillar {
+  border-bottom: 1.5px solid rgba(0, 255, 102, 0);
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.hero-pillar-1 { animation: pillarSpotlight 8s ease-in-out 0.6s infinite; }
+.hero-pillar-2 { animation: pillarSpotlight 8s ease-in-out 2.6s infinite; }
+.hero-pillar-3 { animation: pillarSpotlight 8s ease-in-out 4.6s infinite; }
+.hero-pillar-4 { animation: pillarSpotlight 8s ease-in-out 6.6s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim-badge,
+  .hero-anim-tagline,
+  .hero-anim-tagline::before,
+  .hero-anim-tagline::after,
+  .hero-grand-glow,
+  .hero-line-1,
+  .hero-line-2,
+  .hero-anim-sub,
+  .hero-anim-cta,
+  .hero-anim-trust,
+  .text-gradient-green-animated,
+  .hero-underline-path,
+  .hero-pillar-1,
+  .hero-pillar-2,
+  .hero-pillar-3,
+  .hero-pillar-4 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
