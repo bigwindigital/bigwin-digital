@@ -79,5 +79,37 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  // Update an existing post, including its draft/published status.
+  if (req.method === 'PUT') {
+    try {
+      const url = new URL(req.url || '/', 'https://bigwindigital.com');
+      const postId = (req.query && req.query.id) || url.pathname.split('/').filter(Boolean).pop();
+      if (!postId || postId === 'posts') {
+        return res.status(400).json({ error: 'Post ID is required' });
+      }
+
+      const body = await getBody(req);
+      const { posts, leads } = await readAll();
+      const index = posts.findIndex(post => String(post.id) === String(postId));
+
+      if (index === -1) {
+        return res.status(404).json({ error: 'Post not found' });
+      }
+
+      // Preserve existing fields not present in the edit form payload.
+      posts[index] = {
+        ...posts[index],
+        ...body,
+        id: posts[index].id,
+        createdAt: posts[index].createdAt
+      };
+
+      await writeAll(posts, leads);
+      return res.status(200).json(posts[index]);
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
   return res.status(405).json({ error: 'Method not allowed' });
 };
