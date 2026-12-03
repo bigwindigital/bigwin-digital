@@ -132,8 +132,26 @@ function compileJsonLd(post) {
 
 function renderFaqAccordion(post) {
   const schema = post.schema || {};
-  const faqs = (schema.faqs || []).filter(f => f && f.q && f.q.trim() && f.a && f.a.trim());
-  if (!faqs.length) return '';
+  const DEFAULT_BLOG_FAQS = [
+    {
+      q: 'What digital marketing services does Bigwin Digital provide?',
+      a: 'Bigwin Digital provides full-stack digital growth services including Performance Marketing (Meta, Google & TikTok Ads), Search Engine Optimisation (SEO), Website Development & CRO, and Social Media Optimisation.'
+    },
+    {
+      q: 'How can Bigwin Digital implement these frameworks for our business?',
+      a: 'Book a strategy call or request a free growth audit via our website. Our strategists will evaluate your current funnel, ad accounts, and website speed to outline a practical execution roadmap.'
+    },
+    {
+      q: 'Do you work with businesses outside Bhopal?',
+      a: 'Yes. While Bigwin Digital is based in Bhopal, Madhya Pradesh, we partner with e-commerce, DTC, and service-sector clients across India and globally through online collaboration.'
+    },
+    {
+      q: 'How do we get started with Bigwin Digital?',
+      a: 'Reach out via our Contact page, call +91-9685892813, or message us on WhatsApp with your website URL and growth goals.'
+    }
+  ];
+  let faqs = (schema.faqs || []).filter(f => f && f.q && f.q.trim() && f.a && f.a.trim());
+  if (!faqs.length) faqs = DEFAULT_BLOG_FAQS;
 
   const esc = (s) => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
