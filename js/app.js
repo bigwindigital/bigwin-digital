@@ -355,7 +355,7 @@ function initCalendarScheduler() {
 
   // Set default selection
   let selectedDay = 'Tomorrow';
-  let selectedTime = '10:30 AM IST';
+  let selectedTime = '09:00 AM IST';
 
   function updateSlotDisplay() {
     if (selectedDetailsEl) {
@@ -385,7 +385,7 @@ function initCalendarScheduler() {
       btn.style.setProperty('border-color', '#27272a', 'important');
       btn.style.setProperty('font-weight', '600', 'important');
       btn.style.setProperty('opacity', '0.35', 'important');
-      btn.style.setProperty('text-decoration', 'line-through', 'important');
+      btn.style.setProperty('text-decoration', 'none', 'important');
       btn.style.setProperty('cursor', 'not-allowed', 'important');
       btn.style.setProperty('pointer-events', 'none', 'important');
       btn.title = 'This slot has already passed for today in IST';
