@@ -35,11 +35,15 @@ async function readAll() {
 }
 
 async function writeAll(posts, leads) {
-  await fetch(BIN_URL, {
+  const response = await fetch(BIN_URL, {
     method:  'PUT',
     headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
     body:    JSON.stringify({ posts, leads })
   });
+  if (!response.ok) {
+    const details = await response.text().catch(() => '');
+    throw new Error('Storage update failed (' + response.status + ')' + (details ? ': ' + details : ''));
+  }
 }
 
 module.exports = async function handler(req, res) {
