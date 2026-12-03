@@ -118,4 +118,15 @@
       });
     });
   }
+
+  // ── Shared animated hero for every non-homepage page ─────────────────
+  // The homepage keeps its bespoke, more elaborate hero animation.
+  document.addEventListener('DOMContentLoaded', function () {
+    const main = document.querySelector('main');
+    if (!main) return;
+    const hero = main.querySelector(':scope > section');
+    if (!hero || hero.querySelector('.hero-line-1, .hero-anim-badge')) return;
+    hero.classList.add('page-hero-motion');
+  });
+
 })();
