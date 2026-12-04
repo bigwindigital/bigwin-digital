@@ -1672,136 +1672,144 @@
         </p>
       </div>
 
-      <div id="process-carousel" class="relative max-w-3xl mx-auto overflow-hidden">
-        <div id="process-track" class="flex w-full md:grid md:grid-cols-4 gap-0 md:gap-6 transition-transform duration-500 ease-out">
-        
-        <div class="process-slide box-border flex-shrink-0 w-full px-3 md:px-0 md:w-auto">
-          <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
+      <div id="process-carousel" class="relative">
+        <div class="overflow-hidden" id="process-overflow">
+          <div class="flex transition-transform duration-700 ease-in-out" id="process-track" style="will-change:transform">
+            <div class="process-slide flex-shrink-0 px-3 w-full md:w-1/2 lg:w-1/3">
+              <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
+
 
           <div class="text-5xl font-heading font-black text-[#00df59]/20 mb-4">01</div>
           <h3 class="text-xl font-heading font-bold text-white mb-2">Deep Diagnostics</h3>
           <p class="text-slate-400 text-sm leading-relaxed">
             Full audit of your ad accounts, pixel/CAPI tracking accuracy, site conversion speed, and SEO crawl roadblocks.
           </p>
-          </div>
-        </div>
+          
+              </div>
+            </div>
+            <div class="process-slide flex-shrink-0 px-3 w-full md:w-1/2 lg:w-1/3">
+              <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
 
-        <div class="process-slide box-border flex-shrink-0 w-full px-3 md:px-0 md:w-auto">
-          <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
 
           <div class="text-5xl font-heading font-black text-[#00df59]/20 mb-4">02</div>
           <h3 class="text-xl font-heading font-bold text-white mb-2">Conversion Architecture</h3>
           <p class="text-slate-400 text-sm leading-relaxed">
             High-converting landers, PDP enhancements, fast mobile checkout, and dynamic bundle cross-sells.
           </p>
-          </div>
-        </div>
+          
+              </div>
+            </div>
+            <div class="process-slide flex-shrink-0 px-3 w-full md:w-1/2 lg:w-1/3">
+              <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
 
-        <div class="process-slide box-border flex-shrink-0 w-full px-3 md:px-0 md:w-auto">
-          <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
 
           <div class="text-5xl font-heading font-black text-[#00df59]/20 mb-4">03</div>
           <h3 class="text-xl font-heading font-bold text-white mb-2">Paid Media Sprints</h3>
           <p class="text-slate-400 text-sm leading-relaxed">
             Rapid creative testing, aggressive ad scaling on winning angles, and omnichannel search protection.
           </p>
-          </div>
-        </div>
+          
+              </div>
+            </div>
+            <div class="process-slide flex-shrink-0 px-3 w-full md:w-1/2 lg:w-1/3">
+              <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
 
-        <div class="process-slide box-border flex-shrink-0 w-full px-3 md:px-0 md:w-auto">
-          <div class="card-glass p-6 sm:p-8 rounded-3xl border border-[#00df59]/15 relative h-full">
 
           <div class="text-5xl font-heading font-black text-[#00df59]/20 mb-4">04</div>
           <h3 class="text-xl font-heading font-bold text-white mb-2">Organic & Retention</h3>
           <p class="text-slate-400 text-sm leading-relaxed">
             Long-term search rankings, viral social media reach, and community loyalty that pushes repeat customer rate to 40%+.
           </p>
+          
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="contents">
-          <button id="process-prev" type="button" class="md:hidden absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#0a0d0a]/95 border border-[#00df59]/40 text-[#00df59] flex items-center justify-center hover:bg-[#00df59]/20 hover:scale-105 transition-all shadow-xl backdrop-blur-md" aria-label="Previous process step">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          <div id="process-dots" class="md:hidden flex items-center justify-center gap-2 mt-6" aria-label="Process steps">
-            <button type="button" class="process-dot h-1.5 rounded-full transition-all duration-300" style="width:22px;background:#00df59" data-index="0" aria-label="Go to step 1"></button>
-            <button type="button" class="process-dot h-1.5 rounded-full transition-all duration-300" style="width:8px;background:#3f3f46" data-index="1" aria-label="Go to step 2"></button>
-            <button type="button" class="process-dot h-1.5 rounded-full transition-all duration-300" style="width:8px;background:#3f3f46" data-index="2" aria-label="Go to step 3"></button>
-            <button type="button" class="process-dot h-1.5 rounded-full transition-all duration-300" style="width:8px;background:#3f3f46" data-index="3" aria-label="Go to step 4"></button>
-          </div>
-          <button id="process-next" type="button" class="md:hidden absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#0a0d0a]/95 border border-[#00df59]/40 text-[#00df59] flex items-center justify-center hover:bg-[#00df59]/20 hover:scale-105 transition-all shadow-xl backdrop-blur-md" aria-label="Next process step">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </button>
+        <button id="process-prev" class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#0a0d0a]/90 border border-[#00df59]/40 text-[#00df59] flex items-center justify-center hover:bg-[#00df59]/20 hover:scale-105 transition-all shadow-xl backdrop-blur-md" aria-label="Previous Slide">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke="round" stroke-linecap="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="process-next" class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#0a0d0a]/90 border border-[#00df59]/40 text-[#00df59] flex items-center justify-center hover:bg-[#00df59]/20 hover:scale-105 transition-all shadow-xl backdrop-blur-md" aria-label="Next Slide">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <div class="flex flex-col items-center gap-3 mt-8">
+          <div class="flex items-center gap-2" id="process-dots"></div>
         </div>
+      </div>
+
       <script>
-      (function () {
-        var track = document.getElementById('process-track');
-        var carousel = document.getElementById('process-carousel');
-        if (!track || !carousel) return;
-        var slides = Array.from(track.querySelectorAll('.process-slide'));
-        var dots = Array.from(document.querySelectorAll('.process-dot'));
+      (function(){
+        var DELAY = 3800;
         var current = 0;
-        var autoplayTimer = null;
-        var autoplayDelay = 4200;
-        function mobile() { return window.matchMedia('(max-width: 767px)').matches; }
-        function startAutoplay() {
-          stopAutoplay();
-          if (!mobile()) return;
-          autoplayTimer = window.setInterval(function () {
-            current = (current + 1) % slides.length;
-            render();
-          }, autoplayDelay);
+        var paused = false;
+        var timer = null;
+        var track = document.getElementById('process-track');
+        var dotsWrap = document.getElementById('process-dots');
+        var wrap = document.getElementById('process-carousel');
+        var totalSlides = 4;
+
+        function getVisible(){
+          if (window.innerWidth >= 1024) return 3;
+          if (window.innerWidth >= 768) return 2;
+          return 1;
         }
-        function stopAutoplay() {
-          if (autoplayTimer) {
-            window.clearInterval(autoplayTimer);
-            autoplayTimer = null;
-          }
+        function getMaxIndex(){
+          return Math.max(0, totalSlides - getVisible());
         }
-        function restartAutoplay() {
-          if (mobile()) startAutoplay();
-        }
-        function render() {
-          if (mobile()) {
-            var slideWidth = carousel.clientWidth;
-            track.style.transform = 'translate3d(-' + (current * slideWidth) + 'px, 0, 0)';
-            dots.forEach(function (dot, index) {
-              var active = index === current;
-              dot.style.width = active ? '22px' : '8px';
-              dot.style.background = active ? '#00df59' : '#3f3f46';
+        function createDots(){
+          var count = getMaxIndex() + 1;
+          dotsWrap.innerHTML = '';
+          for (var i = 0; i < count; i++) {
+            var btn = document.createElement('button');
+            btn.className = 'process-dot h-1.5 rounded-full transition-all duration-300';
+            btn.style.width = (i === current) ? '24px' : '8px';
+            btn.style.background = (i === current) ? '#00df59' : '#3f3f46';
+            btn.dataset.idx = i;
+            btn.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            btn.addEventListener('click', function(){
+              goTo(+this.dataset.idx);
+              startTimer();
             });
-          } else {
-            track.style.transform = '';
+            dotsWrap.appendChild(btn);
           }
         }
-        document.getElementById('process-prev').addEventListener('click', function () { current = (current + slides.length - 1) % slides.length; render(); restartAutoplay(); });
-        document.getElementById('process-next').addEventListener('click', function () { current = (current + 1) % slides.length; render(); restartAutoplay(); });
-        dots.forEach(function (dot) { dot.addEventListener('click', function () { current = Number(dot.dataset.index); render(); restartAutoplay(); }); });
-        var touchX = 0;
-        carousel.addEventListener('touchstart', function (event) { touchX = event.touches[0].clientX; }, { passive: true });
-        carousel.addEventListener('touchend', function (event) {
-          var delta = touchX - event.changedTouches[0].clientX;
-          if (mobile() && Math.abs(delta) > 45) {
-            current = (current + (delta > 0 ? 1 : slides.length - 1)) % slides.length;
-            render();
-            restartAutoplay();
-          }
+        function goTo(idx){
+          var max = getMaxIndex();
+          if (idx > max) current = 0;
+          else if (idx < 0) current = max;
+          else current = idx;
+          var visible = getVisible();
+          track.style.transform = 'translateX(-' + (current * (100 / visible)) + '%)';
+          dotsWrap.querySelectorAll('.process-dot').forEach(function(dot, i){
+            var active = i === current;
+            dot.style.width = active ? '24px' : '8px';
+            dot.style.background = active ? '#00df59' : '#3f3f46';
+          });
+        }
+        function next(){ goTo(current + 1); }
+        function prev(){ goTo(current - 1); }
+        function startTimer(){
+          clearInterval(timer);
+          timer = setInterval(function(){ if (!paused && !document.hidden) next(); }, DELAY);
+        }
+        document.getElementById('process-next').addEventListener('click', function(){ next(); startTimer(); });
+        document.getElementById('process-prev').addEventListener('click', function(){ prev(); startTimer(); });
+        wrap.addEventListener('mouseenter', function(){ paused = true; });
+        wrap.addEventListener('mouseleave', function(){ paused = false; });
+        var tx = 0;
+        wrap.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, { passive: true });
+        wrap.addEventListener('touchend', function(e){
+          var diff = tx - e.changedTouches[0].clientX;
+          if (Math.abs(diff) > 40) { diff > 0 ? next() : prev(); startTimer(); }
         }, { passive: true });
-        carousel.addEventListener('mouseenter', stopAutoplay);
-        carousel.addEventListener('mouseleave', restartAutoplay);
-        carousel.addEventListener('focusin', stopAutoplay);
-        carousel.addEventListener('focusout', restartAutoplay);
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) stopAutoplay();
-          else restartAutoplay();
+        window.addEventListener('resize', function(){
+          createDots();
+          goTo(Math.min(current, getMaxIndex()));
         });
-        window.addEventListener('resize', function () {
-          render();
-          if (mobile()) restartAutoplay();
-          else stopAutoplay();
-        });
-        render();
-        startAutoplay();
+        createDots();
+        goTo(0);
+        startTimer();
       })();
       </script>
     </section>
