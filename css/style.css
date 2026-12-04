@@ -588,3 +588,81 @@ main input, main select, main textarea {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Strategy booking card: prevent cramped labels and oversized mobile controls */
+#booking-calendar-card,
+#booking-calendar-card * {
+  min-width: 0;
+}
+#booking-calendar-card [data-calendar-day] {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  padding: 0.85rem 0.5rem;
+}
+#booking-calendar-card [data-calendar-day] span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+#booking-calendar-card [data-time-slot] {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+@media (max-width: 767px) {
+  #booking-calendar-card {
+    padding: 1rem !important;
+    border-radius: 1.25rem;
+  }
+  #booking-calendar-card > .grid {
+    gap: 1.5rem;
+  }
+  #booking-calendar-card [data-calendar-day] {
+    min-height: 76px;
+    padding: 0.75rem 0.25rem;
+    font-size: 0.75rem !important;
+    line-height: 1.2 !important;
+  }
+  #booking-calendar-card [data-calendar-day] span:first-child {
+    font-size: 0.8rem !important;
+    line-height: 1.25 !important;
+  }
+  #booking-calendar-card [data-calendar-day] span:last-child {
+    font-size: 0.78rem !important;
+    line-height: 1.25 !important;
+    margin-top: 0.4rem !important;
+  }
+  #booking-calendar-card [data-time-slot] {
+    min-height: 68px;
+    padding: 0.8rem 0.7rem !important;
+    border-radius: 1rem;
+  }
+  #booking-calendar-card [data-time-slot] span:first-child {
+    font-size: 0.95rem !important;
+    line-height: 1.25 !important;
+    white-space: nowrap;
+  }
+  #booking-calendar-card [data-time-slot] span:last-child {
+    font-size: 0.68rem !important;
+    line-height: 1.25 !important;
+    white-space: nowrap;
+  }
+  #booking-calendar-card .mt-7.mb-3 {
+    margin-top: 1.4rem;
+  }
+}
+@media (max-width: 380px) {
+  #booking-calendar-card [data-calendar-day] span:first-child {
+    font-size: 0.72rem !important;
+  }
+  #booking-calendar-card [data-calendar-day] span:last-child {
+    font-size: 0.7rem !important;
+  }
+  #booking-calendar-card [data-time-slot] {
+    padding-inline: 0.5rem !important;
+  }
+  #booking-calendar-card [data-time-slot] span:first-child {
+    font-size: 0.86rem !important;
+  }
+}
