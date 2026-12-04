@@ -1765,7 +1765,7 @@
         }
         document.getElementById('process-prev').addEventListener('click', function () { current = (current + slides.length - 1) % slides.length; render(); restartAutoplay(); });
         document.getElementById('process-next').addEventListener('click', function () { current = (current + 1) % slides.length; render(); restartAutoplay(); });
-        dots.forEach(function (dot) { dot.addEventListener('click', function () { current = Number(dot.dataset.index); render(); restartAutoplay(); } });
+        dots.forEach(function (dot) { dot.addEventListener('click', function () { current = Number(dot.dataset.index); render(); restartAutoplay(); }); });
         var touchX = 0;
         carousel.addEventListener('touchstart', function (event) { touchX = event.touches[0].clientX; }, { passive: true });
         carousel.addEventListener('touchend', function (event) {
