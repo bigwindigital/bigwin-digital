@@ -474,3 +474,117 @@ input[type="range"]::-moz-range-thumb {
     filter: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Responsive refinements — shared across all public pages
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+.radial-glow-hero {
+  width: min(750px, 100vw);
+}
+main {
+  min-width: 0;
+}
+main > section {
+  min-width: 0;
+  scroll-margin-top: 7rem;
+}
+main h1, main h2, main h3,
+main p, main a, main button, main label {
+  overflow-wrap: anywhere;
+}
+main input, main select, main textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  /* Keep the full navigation out of tablet widths where it becomes cramped. */
+  header > div {
+    min-height: 5.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .radial-glow-hero {
+    height: 360px;
+    filter: blur(42px);
+  }
+  main h1 {
+    font-size: clamp(2rem, 8.2vw, 2.8rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.035em !important;
+  }
+  main h2 {
+    font-size: clamp(1.45rem, 6vw, 2rem);
+    line-height: 1.2;
+  }
+  main p {
+    overflow-wrap: break-word;
+  }
+  .hero-anim-badge {
+    max-width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+  .hero-anim-sub {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .hero-anim-cta {
+    width: 100%;
+    max-width: 26rem;
+  }
+  .hero-anim-trust {
+    gap: .85rem 1.1rem;
+    line-height: 1.5;
+  }
+  .marquee-track,
+  .marquee-track-reverse {
+    will-change: transform;
+  }
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  pre, code {
+    overflow-wrap: anywhere;
+  }
+  #wa-float {
+    right: 16px !important;
+    bottom: 16px !important;
+  }
+  #wa-float a {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  footer .flex.items-center.gap-6 {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem 1rem;
+  }
+}
+@media (max-width: 380px) {
+  main h1 {
+    font-size: clamp(1.85rem, 8vw, 2.25rem) !important;
+  }
+  .brand-tagline-wrapper {
+    gap: 7px;
+    font-size: .78rem;
+  }
+  .brand-tagline-wrapper::before,
+  .brand-tagline-wrapper::after {
+    width: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
