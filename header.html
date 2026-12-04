@@ -13,7 +13,7 @@
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-8">
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-8">
 
       <!-- Services Dropdown -->
       <div class="relative group">
@@ -75,7 +75,7 @@
     </nav>
 
     <!-- Desktop CTA -->
-    <div class="hidden md:flex items-center gap-5">
+    <div class="hidden lg:flex items-center gap-5">
       <button data-open-audit-modal class="btn-neon px-6 py-3.5 rounded-xl text-sm lg:text-base font-extrabold flex items-center gap-2.5 shadow-lg shadow-[#00df59]/25">
         <span>Free Store Audit</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -83,7 +83,7 @@
     </div>
 
     <!-- Mobile Hamburger -->
-    <button id="mobile-menu-toggle" class="md:hidden text-slate-300 hover:text-[#00ff66] p-2 focus:outline-none">
+    <button id="mobile-menu-toggle" class="lg:hidden text-slate-300 hover:text-[#00ff66] p-2 focus:outline-none" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
     </button>
 
@@ -91,10 +91,10 @@
 </header>
 
 <!-- Mobile Menu Drawer -->
-<div id="mobile-menu" class="fixed inset-0 z-50 bg-[#000000]/95 backdrop-blur-xl hidden flex flex-col justify-between p-6">
+<div id="mobile-menu" class="fixed inset-0 z-50 bg-[#000000]/95 backdrop-blur-xl hidden flex-col justify-between p-6 h-[100dvh] max-h-[100dvh] overflow-hidden">
   <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
     <img src="/assets/bigwin-logo.jpg" alt="Bigwin Digital" class="h-14 w-auto object-contain">
-    <button id="mobile-menu-close" class="text-slate-400 hover:text-white p-2">
+    <button id="mobile-menu-close" class="text-slate-400 hover:text-white p-2" aria-label="Close navigation menu">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </div>
