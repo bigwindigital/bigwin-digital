@@ -97,18 +97,30 @@
     const toggle = document.getElementById('mobile-menu-toggle');
     const close  = document.getElementById('mobile-menu-close');
     const menu   = document.getElementById('mobile-menu');
+    function setMobileMenuOpen(open) {
+      if (!menu) return;
+      menu.classList.toggle('hidden', !open);
+      menu.classList.toggle('flex', open);
+      document.body.classList.toggle('overflow-hidden', open);
+      if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    }
     if (toggle && menu) {
-      toggle.addEventListener('click', () => menu.classList.toggle('hidden'));
+      toggle.addEventListener('click', () => setMobileMenuOpen(menu.classList.contains('hidden')));
     }
     if (close && menu) {
-      close.addEventListener('click', () => menu.classList.add('hidden'));
+      close.addEventListener('click', () => setMobileMenuOpen(false));
     }
-    // Close mobile menu when any link inside it is clicked
+    // Close the drawer after navigation and restore page scrolling.
     if (menu) {
       menu.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => menu.classList.add('hidden'));
+        a.addEventListener('click', () => setMobileMenuOpen(false));
       });
     }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
+        setMobileMenuOpen(false);
+      }
+    });
 
     // ── Free Audit modal trigger (re-attach after inject) ──────────────
     document.querySelectorAll('[data-open-audit-modal]').forEach(btn => {
