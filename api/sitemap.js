@@ -54,7 +54,7 @@ module.exports = async function handler(req, res) {
   }
 
   // Keep every sitemap URL on the site's preferred production hostname.
-  const baseUrl = 'https://bigwindigital.com';
+  const baseUrl = 'https://bigwin-digital.vercel.app';
 
   const posts = await readPublishedPosts();
   const xml = buildSitemapXml({
