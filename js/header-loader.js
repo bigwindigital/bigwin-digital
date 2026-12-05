@@ -8,6 +8,17 @@
  * To change WhatsApp number: update WHATSAPP_NUMBER below.
  */
 (function () {
+  // ── Site favicon ───────────────────────────────────────────────────────
+  // Reuse the original Bigwin Digital logo so the icon appears consistently
+  // across every page that loads this shared script.
+  if (!document.querySelector('link[rel="icon"]')) {
+    var favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/jpeg';
+    favicon.href = '/assets/bigwin-logo.jpg';
+    document.head.appendChild(favicon);
+  }
+
   // ── Timed Popup Lead Form ─────────────────────────────────────────────
   var popupScript = document.createElement('script');
   popupScript.src = '/js/popup-lead.js';
