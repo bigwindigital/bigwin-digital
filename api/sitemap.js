@@ -57,7 +57,8 @@ module.exports = async function handler(req, res) {
     .split(',')[0]
     .trim();
   const proto = (req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-  const baseUrl = `${proto}://${host}`;
+  // Always publish the verified production hostname in the sitemap, including preview requests.
+  const baseUrl = 'https://bigwindigital.com';
 
   const posts = await readPublishedPosts();
   const xml = buildSitemapXml({
