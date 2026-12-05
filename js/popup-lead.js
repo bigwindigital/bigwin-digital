@@ -250,6 +250,11 @@
   }
 
   onReady(function () {
+    // The timed lead form should appear on the homepage only.
+    // Support both the root URL and an explicit /index.html URL.
+    var currentPath = window.location.pathname.replace(/\\/+$/, '') || '/';
+    if (currentPath !== '/' && currentPath !== '/index.html') return;
+
     // Listen for offer popup done signal (with 20s safety timeout)
     var fired = false;
     function trigger() { if (!fired) { fired = true; showLeadForm(); } }
