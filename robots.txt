@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://bigwin-digital.vercel.app/sitemap.xml
+Sitemap: https://bigwindigital.com/sitemap.xml
