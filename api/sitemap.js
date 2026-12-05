@@ -53,11 +53,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).send('Method not allowed');
   }
 
-  const host = (req.headers['x-forwarded-host'] || req.headers.host || 'bigwin-digital.vercel.app')
-    .split(',')[0]
-    .trim();
-  const proto = (req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-  // Always publish the verified production hostname in the sitemap, including preview requests.
+  // Keep every sitemap URL on the site's preferred production hostname.
   const baseUrl = 'https://bigwindigital.com';
 
   const posts = await readPublishedPosts();
