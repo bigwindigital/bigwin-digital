@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">
+<title id="title">Bigwin Digital</title><desc id="desc">A white B monogram crossed by a neon green growth arrow and surrounded by a circular ecosystem of digital marketing symbols, alongside the Bigwin Digital wordmark and Grand Your Brand Day tagline.</desc>
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00df59"/><stop offset="1" stop-color="#8cff00"/></linearGradient></defs>
+<g transform="translate(18 12)">
+<circle cx="130" cy="138" r="112" fill="none" stroke="url(#g)" stroke-width="7" stroke-dasharray="78 16"/>
+<path d="M92 43h73c32 0 53 19 53 47 0 19-10 34-28 43 23 8 36 24 36 47 0 32-23 53-62 53H92V43zm48 42v39h24c13 0 21-7 21-20 0-12-8-19-22-19h-23zm0 77v39h27c15 0 23-7 23-19 0-13-9-20-24-20h-26z" fill="#fff"/>
+<path d="M42 190c39-42 93-72 168-88l-9-25 61 8-43 47-3-21C151 128 91 161 51 212z" fill="url(#g)"/>
+<g fill="#00df59"><rect x="94" y="174" width="15" height="24"/><rect x="116" y="159" width="15" height="39"/><rect x="138" y="143" width="15" height="55"/></g>
+<!-- orbiting marketing-tool symbols -->
+<g fill="#fff" stroke="#00df59" stroke-width="3">
+<circle cx="130" cy="12" r="26"/><circle cx="242" cy="77" r="26"/><circle cx="246" cy="207" r="26"/><circle cx="130" cy="265" r="26"/><circle cx="18" cy="204" r="26"/><circle cx="18" cy="76" r="26"/>
+</g>
+<g stroke="#00df59" stroke-width="5" stroke-linecap="round" fill="none">
+<path d="M118 13h15l10-8v22l-10-8h-15z"/><path d="M234 87l8-17 8 17m-8-17v-7"/><path d="M233 206h8l8-11v22l-8-11h-8z"/><path d="M118 271h24m-18-8h12"/><circle cx="16" cy="204" r="10"/><path d="M23 211l9 9"/><path d="M10 83l9-14 9 14m-9-14v22"/>
+</g>
+</g>
+<path d="M306 48v207" stroke="#00df59" stroke-width="4"/>
+<text x="344" y="151" font-family="Arial, Helvetica, sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#fff">Bigwin</text>
+<text x="706" y="151" font-family="Arial, Helvetica, sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#75f000">Digital</text>
+<path d="M346 198h80m540 0h80" stroke="#00df59" stroke-width="4"/>
+<text x="456" y="215" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="500" fill="#fff">Grand Your Brand Day.</text>
+</svg>
