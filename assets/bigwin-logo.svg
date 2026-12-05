@@ -15,8 +15,8 @@
 </g>
 </g>
 <path d="M306 48v207" stroke="#00df59" stroke-width="4"/>
-<text x="344" y="151" font-family="Arial, Helvetica, sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#fff">Bigwin</text>
-<text x="706" y="151" font-family="Arial, Helvetica, sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#75f000">Digital</text>
+<text x="344" y="151" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="800" letter-spacing="-3" fill="#fff">Bigwin</text>
+<text x="700" y="151" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="800" letter-spacing="-3" fill="#75f000">Digital</text>
 <path d="M346 198h80m540 0h80" stroke="#00df59" stroke-width="4"/>
 <text x="456" y="215" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="500" fill="#fff">Grand Your Brand Day.</text>
 </svg>
