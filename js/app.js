@@ -133,6 +133,8 @@ function initAuditModal() {
     if (success) success.classList.add('hidden');
     const error = document.getElementById('audit-form-error');
     if (error) error.classList.add('hidden');
+    const indicators = document.querySelector('.flex.items-center.justify-center.gap-3.mb-8');
+    if (indicators) indicators.classList.remove('hidden');
     showStep(1);
   }
 
