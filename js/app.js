@@ -106,121 +106,125 @@ function initAuditModal() {
   const nextButtons = document.querySelectorAll('[data-audit-next]');
   const prevButtons = document.querySelectorAll('[data-audit-prev]');
   const form = document.getElementById('audit-form');
-
   if (!modal) return;
-
-  window.openAuditModalWithPreset = function(presets = {}) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    if (presets.spend) {
-      const notesField = document.getElementById('audit-notes');
-      if (notesField) {
-        notesField.value = `Target monthly ad budget: $${parseInt(presets.spend).toLocaleString()} | Aiming for $${parseInt(presets.rev).toLocaleString()} monthly revenue.`;
-      }
-    }
-  };
-
-  openButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  closeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    });
-  });
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  });
 
   let currentStep = 1;
   const totalSteps = 3;
 
   function showStep(step) {
     for (let i = 1; i <= totalSteps; i++) {
-      const stepEl = document.getElementById(`audit-step-${i}`);
-      const stepPill = document.getElementById(`step-indicator-${i}`);
-      if (stepEl) {
-        if (i === step) {
-          stepEl.classList.remove('hidden');
-          stepEl.classList.add('block');
-        } else {
-          stepEl.classList.add('hidden');
-          stepEl.classList.remove('block');
-        }
-      }
-      if (stepPill) {
-        if (i <= step) {
-          stepPill.classList.add('bg-green-500', 'text-black', 'font-bold');
-          stepPill.classList.remove('bg-zinc-800', 'text-zinc-400');
-        } else {
-          stepPill.classList.remove('bg-green-500', 'text-black', 'font-bold');
-          stepPill.classList.add('bg-zinc-800', 'text-zinc-400');
-        }
+      const panel = document.getElementById(`audit-step-${i}`);
+      const indicator = document.getElementById(`step-indicator-${i}`);
+      if (panel) panel.classList.toggle('hidden', i !== step);
+      if (indicator) {
+        indicator.classList.toggle('bg-[#00df59]', i <= step);
+        indicator.classList.toggle('text-black', i <= step);
+        indicator.classList.toggle('bg-zinc-800', i > step);
+        indicator.classList.toggle('text-zinc-400', i > step);
       }
     }
     currentStep = step;
   }
 
-  nextButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Validate step 1 if required
-      if (currentStep === 1) {
-        const urlInput = document.getElementById('audit-website-url');
-        if (urlInput && !urlInput.value.trim()) {
-          urlInput.focus();
-          urlInput.classList.add('ring-2', 'ring-red-500');
-          setTimeout(() => urlInput.classList.remove('ring-2', 'ring-red-500'), 2000);
-          return;
-        }
-      }
-      if (currentStep < totalSteps) {
-        showStep(currentStep + 1);
-      }
-    });
+  function openModal() {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    const success = document.getElementById('audit-step-success');
+    if (success) success.classList.add('hidden');
+    const error = document.getElementById('audit-form-error');
+    if (error) error.classList.add('hidden');
+    showStep(1);
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  window.openAuditModalWithPreset = openModal;
+  openButtons.forEach(btn => btn.addEventListener('click', event => {
+    event.preventDefault();
+    openModal();
+  }));
+  closeButtons.forEach(btn => btn.addEventListener('click', closeModal));
+  modal.addEventListener('click', event => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.classList.contains('active')) closeModal();
   });
 
-  prevButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (currentStep > 1) {
-        showStep(currentStep - 1);
+  nextButtons.forEach(btn => btn.addEventListener('click', () => {
+    if (currentStep === 1) {
+      const type = document.getElementById('audit-website-type');
+      if (type && !type.value) {
+        type.focus();
+        type.reportValidity();
+        return;
       }
-    });
-  });
+      const url = document.getElementById('audit-website-url');
+      if (url && url.value.trim() && !url.checkValidity()) {
+        url.focus();
+        url.reportValidity();
+        return;
+      }
+    }
+    if (currentStep < totalSteps) showStep(currentStep + 1);
+  }));
+
+  prevButtons.forEach(btn => btn.addEventListener('click', () => {
+    if (currentStep > 1) showStep(currentStep - 1);
+  }));
 
   if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
       const submitBtn = form.querySelector('button[type="submit"]');
+      const error = document.getElementById('audit-form-error');
+      const originalText = submitBtn ? submitBtn.textContent : '';
+      if (error) error.classList.add('hidden');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `
-          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-black inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          Analyzing Store Data...
-        `;
+        submitBtn.textContent = 'Sending enquiry…';
       }
 
-      setTimeout(() => {
-        // Show success state
-        document.getElementById('audit-step-3').classList.add('hidden');
-        const successState = document.getElementById('audit-step-success');
-        if (successState) {
-          successState.classList.remove('hidden');
-          successState.classList.add('block');
+      const values = new FormData(form);
+      const payload = {
+        name: String(values.get('name') || '').trim(),
+        email: String(values.get('email') || '').trim(),
+        phone: String(values.get('phone') || '').trim(),
+        websiteType: String(values.get('websiteType') || ''),
+        websiteUrl: String(values.get('websiteUrl') || '').trim(),
+        projectGoals: values.getAll('projectGoals'),
+        budget: String(values.get('budget') || ''),
+        sourcePage: window.location.pathname,
+        service: 'Website Development'
+      };
+
+      try {
+        const response = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error('Lead submission failed');
+        const step = document.getElementById('audit-step-3');
+        const success = document.getElementById('audit-step-success');
+        if (step) step.classList.add('hidden');
+        if (success) success.classList.remove('hidden');
+        const indicators = document.querySelector('.flex.items-center.justify-center.gap-3.mb-8');
+        if (indicators) indicators.classList.add('hidden');
+        form.reset();
+      } catch (err) {
+        if (error) error.classList.remove('hidden');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText || 'Send Project Enquiry';
         }
-      }, 1200);
+      }
     });
   }
 }
