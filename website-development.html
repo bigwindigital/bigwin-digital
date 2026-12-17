@@ -57,6 +57,26 @@
   <meta name="twitter:description" content="Responsive business websites, e-commerce development and custom web solutions from Bigwin Digital in Bhopal.">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Website Development","serviceType":"Website Development","provider":{"@type":"Organization","name":"Bigwin Digital","url":"https://bigwin-digital.vercel.app/"},"url":"https://bigwin-digital.vercel.app/website-development","description":"Need a website development company in Bhopal? Bigwin Digital builds fast, conversion-focused Shopify and custom websites with UX and CRO improvements."}</script>
+
+  <style>
+    /* Single-row, continuously sliding homepage portfolio carousel */
+    .portfolio-marquee { width: 100%; position: relative; }
+    .portfolio-marquee-track { display: flex; width: max-content; animation: portfolio-marquee-slide 42s linear infinite; }
+    .portfolio-marquee:hover .portfolio-marquee-track { animation-play-state: paused; }
+    .portfolio-marquee-group { display: flex; flex: 0 0 auto; gap: 1.25rem; padding-right: 1.25rem; }
+    .portfolio-marquee-group > article { flex: 0 0 clamp(280px, 31vw, 390px); min-width: 0; }
+    @keyframes portfolio-marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 640px) {
+      .portfolio-marquee-track { animation-duration: 32s; }
+      .portfolio-marquee-group { gap: 1rem; padding-right: 1rem; }
+      .portfolio-marquee-group > article { flex-basis: min(82vw, 340px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-marquee-track { animation: none; }
+      .portfolio-marquee { overflow-x: auto; }
+    }
+  </style>
+
 </head>
 <body class="bg-[#000000] text-slate-100 font-sans antialiased overflow-x-hidden relative bg-cyber-grid">
 
@@ -247,66 +267,131 @@
           <a href="/contact" class="inline-flex items-center justify-center gap-2 text-sm font-bold text-[#00ff66] border border-[#00df59]/30 rounded-xl px-5 py-3 hover:bg-[#00df59]/10 transition-colors whitespace-nowrap">Have a project in mind? <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
-            <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
-              <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
-                <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 01</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
-              </div>
-              <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 01</span>
+        <div class="portfolio-marquee overflow-hidden" aria-label="Website homepage portfolio">
+          <div class="portfolio-marquee-track">
+            <div class="portfolio-marquee-group">
+              <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 01</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 01</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project One</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 02</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 02</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Two</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 03</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 03</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Three</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 04</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 04</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Four</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 05</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 05</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Five</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 06</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 06</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Six</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
             </div>
-            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project One</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
-          </article>
-
-          <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
-            <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
-              <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
-                <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 02</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
-              </div>
-              <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 02</span>
+            <div class="portfolio-marquee-group" aria-hidden="true">
+              <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 01</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 01</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project One</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 02</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 02</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Two</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 03</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 03</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Three</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 04</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 04</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Four</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 05</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 05</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Five</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
+              
+                        <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
+                          <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
+                            <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
+                              <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 06</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
+                            </div>
+                            <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 06</span>
+                          </div>
+                          <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Six</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
+                        </article>
             </div>
-            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Two</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
-          </article>
-
-          <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
-            <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
-              <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
-                <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 03</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
-              </div>
-              <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 03</span>
-            </div>
-            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Three</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
-          </article>
-
-          <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
-            <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
-              <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
-                <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 04</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
-              </div>
-              <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 04</span>
-            </div>
-            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Four</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
-          </article>
-
-          <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
-            <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
-              <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
-                <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 05</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
-              </div>
-              <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 05</span>
-            </div>
-            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Five</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
-          </article>
-
-          <article class="group overflow-hidden rounded-2xl border border-[#00df59]/20 bg-[#070b08]">
-            <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#102318] via-[#07100a] to-[#020403] flex items-center justify-center">
-              <div class="absolute inset-4 rounded-lg border border-dashed border-[#00df59]/35 flex flex-col items-center justify-center text-center p-4">
-                <span class="text-3xl text-[#00df59]/80 mb-2">＋</span><span class="text-sm font-bold text-white">Add Homepage Screenshot 06</span><span class="text-xs text-slate-500 mt-1">Recommended: 1600 × 1000 px</span>
-              </div>
-              <span class="absolute top-3 left-3 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] uppercase tracking-wider text-slate-300">Project 06</span>
-            </div>
-            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Website Project Six</h3><p class="text-xs text-slate-500 mt-1">Add client or brand name</p></div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
