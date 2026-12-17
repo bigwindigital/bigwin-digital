@@ -752,3 +752,24 @@ main > section.page-hero-motion {
   padding-bottom: clamp(1.75rem, 3vw, 2.5rem) !important;
   margin-bottom: 1.5rem !important;
 }
+
+
+/* Homepage hero: let the Bhopal background image fill the available screen */
+.home-hero {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 8rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0;
+  background-size: cover !important;
+  background-position: center center !important;
+}
+@media (max-width: 767px) {
+  .home-hero {
+    min-height: calc(100svh - 6rem);
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
