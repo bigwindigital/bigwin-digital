@@ -53,6 +53,26 @@
   <meta name="twitter:description" content="Dominate high-intent organic search rankings and build compounding zero-ad-cost revenue with Bigwin Digital">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Search Engine Optimisation","serviceType":"Search Engine Optimisation","provider":{"@type":"Organization","name":"Bigwin Digital","url":"https://bigwin-digital.vercel.app/"},"url":"https://bigwin-digital.vercel.app/search-engine-optimisation","description":"Looking for an SEO company in Bhopal? Bigwin Digital improves technical SEO, keyword targeting, content and organic visibility for growing businesses."}</script>
+  <style>
+    /* Seamless portfolio carousel: pauses on hover and keyboard focus */
+    .portfolio-marquee { width: 100%; position: relative; }
+    .portfolio-marquee-track { display: flex; width: max-content; will-change: transform; animation: portfolio-marquee-slide 48s linear infinite; }
+    .portfolio-marquee:hover .portfolio-marquee-track,
+    .portfolio-marquee:focus-within .portfolio-marquee-track { animation-play-state: paused; }
+    .portfolio-marquee-group { display: flex; flex: 0 0 auto; align-items: stretch; gap: 1.25rem; padding-right: 1.25rem; }
+    .portfolio-marquee-group > article { flex: 0 0 clamp(280px, 31vw, 390px); min-width: 0; }
+    @keyframes portfolio-marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 640px) {
+      .portfolio-marquee-track { animation-duration: 36s; }
+      .portfolio-marquee-group { gap: 1rem; padding-right: 1rem; }
+      .portfolio-marquee-group > article { flex-basis: min(82vw, 340px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-marquee-track { animation: none; }
+      .portfolio-marquee { overflow-x: auto; }
+    }
+
+  </style>
 </head>
 <body class="bg-[#000000] text-slate-100 font-sans antialiased overflow-x-hidden relative bg-cyber-grid">
 
@@ -172,55 +192,111 @@
       </div>
     </section>
 
-    <!-- SEO Portfolio -->
-    <section id="seo-portfolio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <p class="text-xs font-bold tracking-[0.2em] uppercase text-[#00df59] mb-3">SELECTED SEO WORK</p>
-        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white">SEO Strategies Built Around Real Business Goals</h2>
-        <p class="mt-4 text-slate-400 text-base leading-relaxed">Every business has a different search opportunity. Explore the areas we focus on to build stronger visibility, attract relevant visitors and support sustainable growth.</p>
+    <!-- Website Portfolio Carousel -->
+    <section id="seo-portfolio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative">
+      <div class="absolute inset-x-10 top-1/3 h-64 bg-[#00df59]/5 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="relative">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-9 sm:mb-12">
+          <div class="max-w-3xl">
+            <p class="text-xs font-bold tracking-[0.2em] uppercase text-[#00df59] mb-3">SELECTED PROJECTS</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-tight">SEO & Digital Projects Across Different Industries</h2>
+            <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">Explore selected projects across real estate, e-commerce, healthcare, hospitality, astrology and logistics.</p>
+          </div>
+          <a href="/contact" class="inline-flex items-center justify-center gap-2 text-sm font-bold text-[#00ff66] border border-[#00df59]/30 rounded-xl px-5 py-3 hover:bg-[#00df59]/10 transition-colors whitespace-nowrap">Have a project in mind? <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="portfolio-marquee overflow-hidden" role="region" aria-label="Project portfolio carousel.">
+          <div class="portfolio-marquee-track">
+        <div class="portfolio-marquee-group">
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074754.png" alt="Granth Dream Homes real estate website homepage" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Real Estate</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Granth Dream Homes</h3><p class="text-xs text-slate-400 mt-1">Real Estate</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074833.png" alt="Artitude Candles e-commerce website homepage" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">E-commerce</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Artitude Candles</h3><p class="text-xs text-slate-400 mt-1">E-commerce</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074910.png" alt="Delhi Lung &amp; Bronchoscopy Center healthcare website homepage" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Healthcare</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Delhi Lung &amp; Bronchoscopy Center</h3><p class="text-xs text-slate-400 mt-1">Healthcare</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074955.png" alt="Stellar Binge hospitality website homepage" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Hospitality</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Stellar Binge</h3><p class="text-xs text-slate-400 mt-1">Hospitality</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20075021.png" alt="Destiny by Numbers astrology website homepage" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Astrology</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Destiny by Numbers</h3><p class="text-xs text-slate-400 mt-1">Astrology</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20075103.png" alt="Integrated Logistic Network logistics and transport website homepage" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Logistics &amp; Transport</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Integrated Logistic Network</h3><p class="text-xs text-slate-400 mt-1">Logistics &amp; Transport</p></div>
+          </article>
+        </div>
+        <div class="portfolio-marquee-group" aria-hidden="true">
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]" aria-hidden="true">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074754.png" alt="" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Real Estate</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Granth Dream Homes</h3><p class="text-xs text-slate-400 mt-1">Real Estate</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]" aria-hidden="true">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074833.png" alt="" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">E-commerce</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Artitude Candles</h3><p class="text-xs text-slate-400 mt-1">E-commerce</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]" aria-hidden="true">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074910.png" alt="" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Healthcare</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Delhi Lung &amp; Bronchoscopy Center</h3><p class="text-xs text-slate-400 mt-1">Healthcare</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]" aria-hidden="true">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20074955.png" alt="" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Hospitality</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Stellar Binge</h3><p class="text-xs text-slate-400 mt-1">Hospitality</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]" aria-hidden="true">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20075021.png" alt="" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Astrology</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Destiny by Numbers</h3><p class="text-xs text-slate-400 mt-1">Astrology</p></div>
+          </article>
+          <article class="portfolio-slide group overflow-hidden rounded-2xl border border-[#00df59]/25 bg-[#070b08]" aria-hidden="true">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#080d09]">
+              <img src="/Screenshot%202026-12-18%20075103.png" alt="" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+              <span class="absolute top-3 left-3 rounded-full bg-black/80 border border-[#00df59]/30 px-3 py-1 text-[10px] uppercase tracking-wider text-[#b9ffd2]">Logistics &amp; Transport</span>
+            </div>
+            <div class="p-4 sm:p-5"><h3 class="text-base font-bold text-white">Integrated Logistic Network</h3><p class="text-xs text-slate-400 mt-1">Logistics &amp; Transport</p></div>
+          </article>
+        </div>
+          </div>
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="card-glass rounded-3xl border border-[#00df59]/15 overflow-hidden">
-          <div class="h-2 bg-gradient-to-r from-[#00df59] to-transparent"></div>
-          <div class="p-7">
-            <span class="text-xs font-bold tracking-widest uppercase text-[#00df59]">LOCAL SEO</span>
-            <h3 class="text-xl font-heading font-bold text-white mt-3 mb-3">Helping Local Businesses Get Discovered</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">A location-focused SEO approach designed to improve visibility for nearby searches and connect businesses with customers in their service areas.</p>
-            <ul class="text-sm text-slate-300 space-y-2">
-              <li>✓ Google Business Profile optimisation</li>
-              <li>✓ Location and service keyword targeting</li>
-              <li>✓ Local landing pages and citations</li>
-            </ul>
-          </div>
-        </article>
-        <article class="card-glass rounded-3xl border border-[#00df59]/15 overflow-hidden">
-          <div class="h-2 bg-gradient-to-r from-[#00df59] to-transparent"></div>
-          <div class="p-7">
-            <span class="text-xs font-bold tracking-widest uppercase text-[#00df59]">TECHNICAL SEO</span>
-            <h3 class="text-xl font-heading font-bold text-white mt-3 mb-3">Building a Healthier Website Foundation</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">Technical improvements that help search engines crawl, understand and index important website pages more effectively.</p>
-            <ul class="text-sm text-slate-300 space-y-2">
-              <li>✓ Crawlability and indexation checks</li>
-              <li>✓ Site structure and internal linking</li>
-              <li>✓ Page speed and structured data review</li>
-            </ul>
-          </div>
-        </article>
-        <article class="card-glass rounded-3xl border border-[#00df59]/15 overflow-hidden">
-          <div class="h-2 bg-gradient-to-r from-[#00df59] to-transparent"></div>
-          <div class="p-7">
-            <span class="text-xs font-bold tracking-widest uppercase text-[#00df59]">CONTENT-LED SEO</span>
-            <h3 class="text-xl font-heading font-bold text-white mt-3 mb-3">Turning Search Intent Into Useful Content</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">A content strategy that maps relevant search queries to useful service pages, landing pages and informative articles.</p>
-            <ul class="text-sm text-slate-300 space-y-2">
-              <li>✓ Keyword and competitor research</li>
-              <li>✓ Service page and blog optimisation</li>
-              <li>✓ Content gaps and search intent mapping</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-      <p class="text-center text-xs text-slate-500 mt-6">These cards describe our SEO work areas, not named client case studies or guaranteed campaign results.</p>
     </section>
 
     <!-- SEO Growth Spotlight -->
