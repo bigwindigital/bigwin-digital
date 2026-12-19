@@ -111,15 +111,17 @@
       </div>
     </section>
 
-    <!-- Social Media Platforms: horizontal auto-rotating carousel -->
+    <!-- Social Media Platforms: two rows; only the first row auto-scrolls -->
     <section id="social-platforms" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative">
       <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
         <p class="text-xs font-bold tracking-[0.2em] uppercase text-[#00df59] mb-3">WHERE YOUR AUDIENCE IS</p>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white">Social Media Platforms <span class="text-gradient-green">We Manage</span></h2>
         <p class="mt-4 text-slate-400 text-base sm:text-lg leading-relaxed">Build a consistent brand presence across the channels that matter to your audience. We help plan, create and manage content for every platform.</p>
       </div>
-      <div id="platform-carousel" class="platform-carousel overflow-x-auto scroll-smooth" aria-label="Social media platforms carousel">
-        <div class="platform-track flex gap-4 sm:gap-5 w-max">
+
+      <div class="mb-5">
+        <div id="platform-first-row" class="platform-row-scroll overflow-x-auto scroll-smooth" aria-label="Featured social media platforms">
+          <div class="platform-row-track flex gap-4 sm:gap-5 w-max">
 
         <article class="platform-card group rounded-2xl border border-[#00df59]/20 bg-[#070b08] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#00df59]/60 hover:bg-[#0b120d]">
           <div class="w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram logo" width="30" height="30" loading="lazy" class="w-8 h-8 object-contain" /></div>
@@ -146,6 +148,11 @@
           <h3 class="text-xl font-heading font-bold text-white mb-2">YouTube</h3>
           <p class="text-sm text-slate-400 leading-relaxed">Grow with Shorts, video content and channel optimisation.</p>
         </article>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" aria-label="More social media platforms">
+
         <article class="platform-card group rounded-2xl border border-[#00df59]/20 bg-[#070b08] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#00df59]/60 hover:bg-[#0b120d]">
           <div class="w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110"><img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok logo" width="30" height="30" loading="lazy" class="w-8 h-8 object-contain" /></div>
           <h3 class="text-xl font-heading font-bold text-white mb-2">TikTok</h3>
@@ -166,41 +173,46 @@
           <h3 class="text-xl font-heading font-bold text-white mb-2">WhatsApp</h3>
           <p class="text-sm text-slate-400 leading-relaxed">Stay connected through updates, broadcasts and customer conversations.</p>
         </article>
-        </div>
       </div>
-      <div class="flex items-center justify-center gap-2 mt-6" aria-hidden="true">
-        <span class="w-8 h-1 rounded-full bg-[#00df59]"></span><span class="w-2 h-1 rounded-full bg-white/20"></span><span class="w-2 h-1 rounded-full bg-white/20"></span>
-        <span class="text-xs text-slate-500 ml-2">Auto-rotates every 5 seconds</span>
-      </div>
+      <p class="text-center text-xs text-slate-500 mt-5">The first row moves from right to left and pauses for 5 seconds between cards.</p>
     </section>
     <style>
-      #platform-carousel { scrollbar-width: none; -ms-overflow-style: none; }
-      #platform-carousel::-webkit-scrollbar { display: none; }
-      #platform-carousel .platform-card { width: clamp(235px, 28vw, 285px); flex: 0 0 auto; min-height: 220px; }
-      @media (max-width: 640px) { #platform-carousel .platform-card { width: min(78vw, 270px); } }
-      @media (prefers-reduced-motion: reduce) { #platform-carousel { scroll-behavior: auto; } }
+      #platform-first-row { scrollbar-width: none; -ms-overflow-style: none; }
+      #platform-first-row::-webkit-scrollbar { display: none; }
+      #platform-first-row .platform-card { width: clamp(235px, 28vw, 285px); flex: 0 0 auto; min-height: 220px; }
+      #social-platforms > .grid .platform-card { min-height: 220px; }
+      @media (max-width: 640px) {
+        #platform-first-row .platform-card { width: min(78vw, 270px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #platform-first-row { scroll-behavior: auto; }
+      }
     </style>
     <script>
       (function () {
-        const carousel = document.getElementById('platform-carousel');
-        if (!carousel || carousel.dataset.rotationReady) return;
-        carousel.dataset.rotationReady = 'true';
-        let rotationTimer;
+        const row = document.getElementById('platform-first-row');
+        if (!row || row.dataset.rotationReady) return;
+        row.dataset.rotationReady = 'true';
+        let timer = null;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const step = () => {
-          const firstCard = carousel.querySelector('.platform-card');
-          if (!firstCard) return;
-          const gap = parseFloat(getComputedStyle(carousel.querySelector('.platform-track')).columnGap) || 0;
-          const distance = firstCard.getBoundingClientRect().width + gap;
-          const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
-          carousel.scrollTo({ left: atEnd ? 0 : carousel.scrollLeft + distance, behavior: reducedMotion ? 'auto' : 'smooth' });
+        const moveLeft = () => {
+          const card = row.querySelector('.platform-card');
+          if (!card) return;
+          const gap = parseFloat(getComputedStyle(row.querySelector('.platform-row-track')).columnGap) || 0;
+          const step = card.getBoundingClientRect().width + gap;
+          const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+          row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + step, behavior: reducedMotion ? 'auto' : 'smooth' });
         };
-        const start = () => { if (!reducedMotion && !rotationTimer) rotationTimer = window.setInterval(step, 5000); };
-        const stop = () => { if (rotationTimer) { window.clearInterval(rotationTimer); rotationTimer = null; } };
-        carousel.addEventListener('mouseenter', stop);
-        carousel.addEventListener('mouseleave', start);
-        carousel.addEventListener('focusin', stop);
-        carousel.addEventListener('focusout', start);
+        const start = () => {
+          if (!reducedMotion && !timer) timer = window.setInterval(moveLeft, 5000);
+        };
+        const stop = () => {
+          if (timer) { window.clearInterval(timer); timer = null; }
+        };
+        row.addEventListener('mouseenter', stop);
+        row.addEventListener('mouseleave', start);
+        row.addEventListener('focusin', stop);
+        row.addEventListener('focusout', start);
         document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
         start();
       })();
