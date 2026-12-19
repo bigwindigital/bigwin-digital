@@ -120,6 +120,7 @@
       </div>
 
       <div class="mb-5">
+        <div id="platform-first-row-wrap">
         <div id="platform-first-row" class="platform-row-scroll overflow-x-auto scroll-smooth" aria-label="Featured social media platforms">
           <div class="platform-row-track flex gap-4 sm:gap-5 w-max">
 
@@ -150,6 +151,19 @@
         </article>
           </div>
         </div>
+        </div>
+        <div id="platform-first-row-controls" class="flex items-center justify-between gap-4 mt-5">
+          <p class="text-xs sm:text-sm text-slate-400">Explore all 5 featured platforms</p>
+          <div class="flex items-center gap-3">
+            <span data-platform-status class="text-xs font-semibold tabular-nums text-slate-300 min-w-[100px] text-center" aria-live="polite">1 / 5 platforms</span>
+            <button type="button" data-platform-prev aria-label="Previous featured platform" class="w-10 h-10 rounded-full border border-[#00df59]/35 bg-[#07100a] text-[#00ff66] flex items-center justify-center disabled:cursor-not-allowed" disabled>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" data-platform-next aria-label="Next featured platform" class="w-10 h-10 rounded-full border border-[#00df59]/35 bg-[#07100a] text-[#00ff66] flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" aria-label="More social media platforms">
 
@@ -174,15 +188,20 @@
           <p class="text-sm text-slate-400 leading-relaxed">Stay connected through updates, broadcasts and customer conversations.</p>
         </article>
       </div>
-      <p class="text-center text-xs text-slate-500 mt-5">The first row moves from right to left and pauses for 5 seconds between cards.</p>
+      <p class="text-center text-xs text-slate-500 mt-5">The featured row moves automatically every 5 seconds. Hover or use the arrows to explore at your pace.</p>
     </section>
     <style>
-      #platform-first-row { scrollbar-width: none; -ms-overflow-style: none; }
+      #platform-first-row { scrollbar-width: none; -ms-overflow-style: none; position: relative; }
       #platform-first-row::-webkit-scrollbar { display: none; }
-      #platform-first-row .platform-card { width: clamp(235px, 28vw, 285px); flex: 0 0 auto; min-height: 220px; }
+      #platform-first-row .platform-card { width: clamp(210px, 21vw, 250px); flex: 0 0 auto; min-height: 220px; }
+      #platform-first-row-wrap { position: relative; }
+      #platform-first-row-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: clamp(34px, 7vw, 86px); pointer-events: none; background: linear-gradient(90deg, transparent, #000 96%); }
+      #platform-first-row-controls button { transition: background .2s ease, border-color .2s ease, color .2s ease; }
+      #platform-first-row-controls button:focus-visible { outline: 2px solid #00ff66; outline-offset: 3px; }
       #social-platforms > .grid .platform-card { min-height: 220px; }
       @media (max-width: 640px) {
         #platform-first-row .platform-card { width: min(78vw, 270px); }
+        #platform-first-row-wrap::after { width: 38px; }
       }
       @media (prefers-reduced-motion: reduce) {
         #platform-first-row { scroll-behavior: auto; }
@@ -191,29 +210,57 @@
     <script>
       (function () {
         const row = document.getElementById('platform-first-row');
-        if (!row || row.dataset.rotationReady) return;
+        const controls = document.getElementById('platform-first-row-controls');
+        if (!row || !controls || row.dataset.rotationReady) return;
         row.dataset.rotationReady = 'true';
+        const track = row.querySelector('.platform-row-track');
+        const cards = Array.from(row.querySelectorAll('.platform-card'));
+        const previous = controls.querySelector('[data-platform-prev]');
+        const next = controls.querySelector('[data-platform-next]');
+        const status = controls.querySelector('[data-platform-status]');
         let timer = null;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const moveLeft = () => {
-          const card = row.querySelector('.platform-card');
-          if (!card) return;
-          const gap = parseFloat(getComputedStyle(row.querySelector('.platform-row-track')).columnGap) || 0;
-          const step = card.getBoundingClientRect().width + gap;
-          const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-          row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + step, behavior: reducedMotion ? 'auto' : 'smooth' });
+        const stepSize = () => {
+          const card = cards[0];
+          const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+          return card ? card.getBoundingClientRect().width + gap : 250;
+        };
+        const maxScroll = () => Math.max(0, row.scrollWidth - row.clientWidth);
+        const updateStatus = () => {
+          const step = stepSize();
+          const index = Math.min(cards.length, Math.round(row.scrollLeft / step) + 1);
+          status.textContent = index + ' / ' + cards.length + ' platforms';
+          previous.disabled = row.scrollLeft <= 4;
+          next.disabled = row.scrollLeft >= maxScroll() - 4;
+          previous.classList.toggle('opacity-40', previous.disabled);
+          next.classList.toggle('opacity-40', next.disabled);
+        };
+        const goNext = () => {
+          const max = maxScroll();
+          row.scrollTo({ left: row.scrollLeft >= max - 4 ? 0 : Math.min(max, row.scrollLeft + stepSize()), behavior: reducedMotion ? 'auto' : 'smooth' });
+        };
+        const goPrevious = () => {
+          const max = maxScroll();
+          row.scrollTo({ left: row.scrollLeft <= 4 ? max : Math.max(0, row.scrollLeft - stepSize()), behavior: reducedMotion ? 'auto' : 'smooth' });
         };
         const start = () => {
-          if (!reducedMotion && !timer) timer = window.setInterval(moveLeft, 5000);
+          if (!reducedMotion && !timer) timer = window.setInterval(goNext, 5000);
         };
         const stop = () => {
           if (timer) { window.clearInterval(timer); timer = null; }
         };
+        next.addEventListener('click', () => { stop(); goNext(); start(); });
+        previous.addEventListener('click', () => { stop(); goPrevious(); start(); });
+        row.addEventListener('scroll', updateStatus, { passive: true });
         row.addEventListener('mouseenter', stop);
         row.addEventListener('mouseleave', start);
         row.addEventListener('focusin', stop);
         row.addEventListener('focusout', start);
+        controls.addEventListener('mouseenter', stop);
+        controls.addEventListener('mouseleave', start);
         document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+        window.addEventListener('resize', updateStatus);
+        updateStatus();
         start();
       })();
     </script>
