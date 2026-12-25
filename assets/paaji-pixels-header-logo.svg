@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 160" role="img" aria-labelledby="title desc">
+<title id="title">Paaji &amp; Pixels</title>
+<desc id="desc">Paaji &amp; Pixels wordmark in deep purple and coral, without the tagline.</desc>
+<rect width="920" height="160" rx="18" fill="#FFF7EF"/>
+<g fill="#35104F" font-family="Arial,sans-serif" font-weight="900" font-style="italic" letter-spacing="-7">
+<text x="24" y="128" font-size="112">Paaji</text>
+<text x="482" y="128" font-size="112">Pixels</text>
+</g>
+<circle cx="236" cy="24" r="14" fill="#FF655C"/><circle cx="286" cy="24" r="14" fill="#FF655C"/>
+<rect x="348" y="25" width="120" height="112" rx="19" fill="#FF655C"/>
+<text x="368" y="116" fill="#FFF7EF" font-family="Arial,sans-serif" font-size="100" font-weight="900">&amp;</text>
+<path d="M36 151 Q174 116 312 151" fill="none" stroke="#FF655C" stroke-width="12" stroke-linecap="round"/>
+<rect x="850" y="16" width="40" height="40" rx="9" fill="#FF655C"/><rect x="826" y="51" width="24" height="24" rx="6" fill="#35104F"/>
+</svg>
