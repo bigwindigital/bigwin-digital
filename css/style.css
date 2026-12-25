@@ -1089,3 +1089,27 @@ body [class*="text-gray-400"] {
 .hero-pillar {
   border-bottom-color: rgba(255, 107, 97, 0);
 }
+
+/* Preserve opacity on former green-tint utility surfaces.
+   The broad palette selector also matched classes such as bg-[#00df59]/10,
+   turning subtle accents into solid coral blocks and obscuring their labels. */
+body [class*="bg-[#00df59]/"],
+body [class*="bg-[#00ff66]/"],
+body [class*="bg-green-"][class*="/"],
+body [class*="bg-emerald-"][class*="/"] {
+  background-color: rgba(255, 107, 97, .12) !important;
+}
+body [class*="bg-[#00df59]/"] [class*="text-[#00df59]"],
+body [class*="bg-[#00df59]/"] [class*="text-[#00ff66]"],
+body [class*="bg-[#00ff66]/"] [class*="text-[#00df59]"],
+body [class*="bg-[#00ff66]/"] [class*="text-[#00ff66]"],
+body [class*="bg-green-"][class*="/"] [class*="text-green-"],
+body [class*="bg-emerald-"][class*="/"] [class*="text-emerald-"] {
+  color: #512B78 !important;
+}
+
+/* Solid coral action surfaces retain high-contrast white or purple labels. */
+body [class~="bg-[#00df59]"] [class*="text-white"],
+body [class~="bg-[#00ff66]"] [class*="text-white"] {
+  color: #FFFFFF !important;
+}
