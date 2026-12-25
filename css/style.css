@@ -1,23 +1,4 @@
 /* ==========================================================================
-   Bigwin Digital — warm peach global canvas
-   Sampled from the pale background behind the portrait in the supplied image.
-   ========================================================================== */
-:root {
-  --bg-primary: #FCE9D6;
-}
-
-html,
-body {
-  background-color: #FCE9D6 !important;
-}
-
-.bg-cyber-grid {
-  background-color: #FCE9D6 !important;
-  background-image:
-    linear-gradient(to right, rgba(105, 66, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(105, 66, 42, 0.035) 1px, transparent 1px);
-}
-/* ==========================================================================
    Bigwin Digital - Custom Black & Vibrant Lime Green Stylesheet
    Brand Theme: Pitch Black (#000000) & Electric Lime (#00df59 / #00ff66)
    Tagline: "Grand Your Brand Day."
@@ -791,4 +772,165 @@ main > section.page-hero-motion {
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
   }
+}
+
+
+/* ==========================================================================
+   BIGWIN DIGITAL — Purple / Cream / Coral visual theme
+   Shared palette direction selected for Paaji & Pixels, adapted for Bigwin.
+   ========================================================================== */
+:root {
+  --bg-primary: #FFF3E8;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FBE8DD;
+  --accent-green: #FF6B61;
+  --accent-green-bright: #FF806F;
+  --accent-green-dim: #D94E58;
+  --accent-emerald: #7041A6;
+  --accent-glow: rgba(255, 107, 97, 0.28);
+  --border-subtle: rgba(112, 65, 166, 0.18);
+  --border-strong: rgba(255, 107, 97, 0.55);
+  --text-muted: #76677F;
+  --bigwin-purple: #512B78;
+  --bigwin-purple-deep: #39204F;
+  --bigwin-cream: #FFF3E8;
+  --bigwin-coral: #FF6B61;
+}
+
+html, body {
+  background-color: var(--bigwin-cream) !important;
+  color: var(--bigwin-purple-deep);
+}
+body.bg-cyber-grid {
+  background-color: var(--bigwin-cream) !important;
+  background-image:
+    linear-gradient(to right, rgba(81, 43, 120, .035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(81, 43, 120, .035) 1px, transparent 1px) !important;
+}
+
+/* Replace the former black canvas with a warm cream page surface. */
+body [class*="bg-[#000000]"],
+body [class*="bg-[#080808]"],
+body [class*="bg-black"],
+body [class*="bg-zinc-950"],
+body [class*="bg-slate-950"] {
+  background-color: var(--bigwin-cream) !important;
+}
+body [class*="bg-[#030704]"],
+body [class*="bg-[#050a06]"],
+body [class*="bg-[#080d09]"],
+body [class*="bg-[#0c140e]"],
+body [class*="bg-[#0a0d0b]"],
+body [class*="bg-[#090909]"],
+body [class*="bg-[#111111]"] {
+  background-color: #F8E8F1 !important;
+}
+
+/* Core text hierarchy: deep purple headings, readable plum body copy. */
+body [class*="text-slate-100"],
+body [class*="text-slate-200"],
+body [class*="text-white"] {
+  color: var(--bigwin-purple-deep) !important;
+}
+body h1, body h2, body h3, body h4,
+body .font-heading {
+  color: var(--bigwin-purple) ;
+}
+body [class*="text-slate-300"],
+body [class*="text-slate-400"],
+body [class*="text-slate-500"],
+body [class*="text-zinc-400"] {
+  color: #76677F !important;
+}
+
+/* Coral becomes the primary action colour; purple supports links and emphasis. */
+body [class*="text-[#00df59]"],
+body [class*="text-[#00ff66]"],
+body [class*="text-green-"],
+body [class*="text-emerald-"] {
+  color: var(--bigwin-coral) !important;
+}
+body [class*="border-[#00df59]"],
+body [class*="border-[#00ff66]"],
+body [class*="border-green-"],
+body [class*="border-emerald-"] {
+  border-color: rgba(112, 65, 166, .25) !important;
+}
+body [class*="bg-[#00df59]"],
+body [class*="bg-[#00ff66]"],
+body [class*="bg-green-"],
+body [class*="bg-emerald-"] {
+  background-color: var(--bigwin-coral) !important;
+}
+body a:not(.btn-neon):not(.btn-neon-outline) {
+  color: var(--bigwin-purple);
+}
+
+/* Cards, panels and dropdowns use light cream/white surfaces with purple edges. */
+.card-glass,
+body [class*="bg-[#0a0d0b]"],
+body [class*="bg-[#080d09]"],
+body [class*="bg-[#111612]"] {
+  background: rgba(255, 255, 255, .82) !important;
+  border-color: rgba(112, 65, 166, .18) !important;
+  color: var(--bigwin-purple-deep) !important;
+  box-shadow: 0 12px 32px rgba(81, 43, 120, .07);
+}
+.card-glass:hover {
+  background: #FFFFFF !important;
+  border-color: rgba(255, 107, 97, .48) !important;
+  box-shadow: 0 14px 34px rgba(81, 43, 120, .12);
+}
+.radial-glow-hero {
+  background: radial-gradient(circle, rgba(255, 107, 97, .18) 0%, rgba(112, 65, 166, .08) 45%, transparent 75%) !important;
+}
+.radial-glow-center {
+  background: radial-gradient(circle, rgba(112, 65, 166, .12) 0%, transparent 70%) !important;
+}
+.bg-cyber-grid { background-color: var(--bigwin-cream) !important; }
+
+/* Coral primary buttons and purple secondary buttons. */
+.btn-neon {
+  background: linear-gradient(135deg, #FF806F 0%, #FF6B61 58%, #E95760 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 22px rgba(255, 107, 97, .24) !important;
+}
+.btn-neon:hover {
+  background: linear-gradient(135deg, #FF9484 0%, #FF6B61 100%) !important;
+  box-shadow: 0 10px 28px rgba(255, 107, 97, .34) !important;
+}
+.btn-neon-outline {
+  color: var(--bigwin-purple) !important;
+  border-color: rgba(81, 43, 120, .38) !important;
+  background: rgba(112, 65, 166, .06) !important;
+}
+.btn-neon-outline:hover {
+  color: #FFFFFF !important;
+  background: var(--bigwin-purple) !important;
+  border-color: var(--bigwin-purple) !important;
+}
+.text-gradient-green,
+.text-gradient-green-animated,
+.text-gradient-brand {
+  background: linear-gradient(110deg, #512B78 0%, #7041A6 42%, #FF6B61 78%, #512B78 100%) !important;
+  background-size: 220% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.brand-tagline-wrapper::before,
+.brand-tagline-wrapper::after {
+  background: linear-gradient(90deg, transparent, #FF6B61) !important;
+}
+.brand-tagline-wrapper::after {
+  background: linear-gradient(90deg, #FF6B61, transparent) !important;
+}
+::-webkit-scrollbar-track { background: #FFF3E8 !important; }
+::-webkit-scrollbar-thumb { background: #D7C3E6 !important; }
+::-webkit-scrollbar-thumb:hover { background: #FF6B61 !important; }
+input[type="range"] { background: #E8D9ED !important; }
+input[type="range"]::-webkit-slider-thumb,
+input[type="range"]::-moz-range-thumb {
+  background: #FF6B61 !important;
+  border-color: #FFF3E8 !important;
 }
