@@ -2108,3 +2108,19 @@ body:has(#about) section [data-carousel-indicator][aria-current="true"],
 body:has(#about) section [data-carousel-indicator].active {
   background: #512B78 !important;
 }
+
+
+/* Booking time slots: remove the purple hover/focus border; retain the subtle default outline. */
+#booking-calendar-card #calendar-slots-grid button[data-time-slot]:hover:not(:disabled):not([style*="background: rgb(255, 107, 97)"]) {
+  border-color: rgba(81, 43, 120, .22) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#booking-calendar-card #calendar-slots-grid button[data-time-slot]:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+#booking-calendar-card #calendar-slots-grid button[data-time-slot]:focus-visible {
+  outline: 2px solid rgba(81, 43, 120, .35) !important;
+  outline-offset: 2px !important;
+}
