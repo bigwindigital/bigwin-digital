@@ -1921,3 +1921,62 @@ footer .border-b + div {
 @media (prefers-reduced-motion: reduce) {
   #partnerships .marquee-track-reverse { animation: none !important; }
 }
+
+
+/* Unified section badges: match the homepage growth-partner pill. */
+:where(
+  .hero-anim-badge,
+  .ecosystem-eyebrow,
+  section [class*="inline-flex"][class*="rounded-full"][class*="uppercase"]
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .65rem !important;
+  min-height: 42px;
+  padding: .62rem 1.15rem !important;
+  border: 1px solid rgba(81,43,120,.20) !important;
+  border-radius: 9999px !important;
+  background: rgba(255,255,255,.78) !important;
+  color: #512B78 !important;
+  box-shadow: 0 2px 10px rgba(57,32,79,.035) !important;
+  font-size: .82rem !important;
+  font-weight: 750 !important;
+  letter-spacing: .035em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+:where(
+  .hero-anim-badge,
+  .ecosystem-eyebrow,
+  section [class*="inline-flex"][class*="rounded-full"][class*="uppercase"]
+) > span:first-child {
+  width: 9px !important;
+  height: 9px !important;
+  min-width: 9px !important;
+  border-radius: 50% !important;
+  background: #FF8D84 !important;
+  box-shadow: 0 0 0 4px rgba(255,107,97,.10) !important;
+}
+:where(
+  .hero-anim-badge,
+  .ecosystem-eyebrow,
+  section [class*="inline-flex"][class*="rounded-full"][class*="uppercase"]
+) > span:last-child {
+  color: #512B78 !important;
+}
+@media (max-width: 640px) {
+  :where(
+    .hero-anim-badge,
+    .ecosystem-eyebrow,
+    section [class*="inline-flex"][class*="rounded-full"][class*="uppercase"]
+  ) {
+    min-height: 38px;
+    padding: .55rem .9rem !important;
+    font-size: .69rem !important;
+    letter-spacing: .025em !important;
+    gap: .55rem !important;
+  }
+}
