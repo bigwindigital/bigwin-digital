@@ -368,9 +368,9 @@ function initCalendarScheduler() {
     if (state === 'selected') {
       btn.disabled = false;
       btn.removeAttribute('aria-disabled');
-      btn.style.setProperty('background', '#00df59', 'important');
-      btn.style.setProperty('color', '#000000', 'important');
-      btn.style.setProperty('border-color', '#00df59', 'important');
+      btn.style.setProperty('background', '#FF6B61', 'important');
+      btn.style.setProperty('color', '#FFFFFF', 'important');
+      btn.style.setProperty('border-color', '#FF6B61', 'important');
       btn.style.setProperty('font-weight', '700', 'important');
       btn.style.setProperty('opacity', '1', 'important');
       btn.style.setProperty('text-decoration', 'none', 'important');
@@ -392,9 +392,9 @@ function initCalendarScheduler() {
     } else { // 'available' - all unselected available buttons share the exact same clean light text color
       btn.disabled = false;
       btn.removeAttribute('aria-disabled');
-      btn.style.setProperty('background', '#18181b', 'important');
-      btn.style.setProperty('color', '#e4e4e7', 'important');
-      btn.style.setProperty('border-color', '#27272a', 'important');
+      btn.style.setProperty('background', '#FFF3E8', 'important');
+      btn.style.setProperty('color', '#39204F', 'important');
+      btn.style.setProperty('border-color', 'rgba(81, 43, 120, .22)', 'important');
       btn.style.setProperty('font-weight', '600', 'important');
       btn.style.setProperty('opacity', '1', 'important');
       btn.style.setProperty('text-decoration', 'none', 'important');
@@ -456,16 +456,26 @@ function initCalendarScheduler() {
       dayButtons.forEach(b => {
         b.classList.remove('border-[#00df59]', 'bg-green-950/40', 'text-green-400');
         b.classList.add('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+        b.style.setProperty('background', '#FFF3E8', 'important');
+        b.style.setProperty('color', '#39204F', 'important');
+        b.style.setProperty('border-color', 'rgba(81, 43, 120, .22)', 'important');
         const s = b.querySelectorAll('span');
         if (s[0]) s[0].className = 'block text-slate-400';
         if (s[1]) s[1].className = 'block font-bold text-sm text-white mt-1';
+        if (s[0]) s[0].style.setProperty('color', '#76677F', 'important');
+        if (s[1]) s[1].style.setProperty('color', '#39204F', 'important');
       });
 
       btn.classList.add('border-[#00df59]', 'bg-green-950/40', 'text-green-400');
       btn.classList.remove('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+      btn.style.setProperty('background', '#FF6B61', 'important');
+      btn.style.setProperty('color', '#FFFFFF', 'important');
+      btn.style.setProperty('border-color', '#FF6B61', 'important');
       const spans = btn.querySelectorAll('span');
       if (spans[0]) spans[0].className = 'block text-green-300';
       if (spans[1]) spans[1].className = 'block font-bold text-sm text-[#00ff66] mt-1';
+      if (spans[0]) spans[0].style.setProperty('color', '#FFFFFF', 'important');
+      if (spans[1]) spans[1].style.setProperty('color', '#FFFFFF', 'important');
 
       selectedDay = btn.getAttribute('data-calendar-day');
       refreshSlotsAvailability();
