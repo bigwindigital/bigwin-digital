@@ -1735,3 +1735,67 @@ a[aria-current="page"] {
   .home-hero .hero-anim-cta > * { width: 100% !important; }
   .home-hero .hero-anim-trust { width: 100% !important; }
 }
+
+/* Compact footer: reduce vertical padding and tighten column rhythm site-wide. */
+footer {
+  padding-top: 2.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+footer > div {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+footer .grid {
+  row-gap: 1.5rem !important;
+  padding-bottom: 1.75rem !important;
+}
+footer .grid > div {
+  min-width: 0;
+}
+footer img[alt="Paaji & Pixels"] {
+  height: 2.75rem !important;
+  max-height: 2.75rem !important;
+}
+footer .grid > div:first-child > a {
+  margin-bottom: .65rem !important;
+}
+footer .grid > div:first-child p {
+  margin-bottom: .75rem !important;
+  line-height: 1.5 !important;
+}
+footer .grid > div:first-child > div:nth-of-type(1) {
+  margin-bottom: .9rem !important;
+}
+footer h4 {
+  margin-bottom: .65rem !important;
+}
+footer ul {
+  row-gap: .35rem !important;
+}
+footer .grid > div:last-child .space-y-3 > * + * {
+  margin-top: .55rem !important;
+}
+footer .grid > div:first-child .w-9.h-9 {
+  width: 2rem !important;
+  height: 2rem !important;
+}
+footer .grid > div:first-child .w-9.h-9 svg {
+  width: .9rem !important;
+  height: .9rem !important;
+}
+footer .border-b + div {
+  padding-top: 1.15rem !important;
+}
+@media (max-width: 640px) {
+  footer {
+    padding-top: 2rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+  footer .grid {
+    row-gap: 1.35rem !important;
+    padding-bottom: 1.35rem !important;
+  }
+  footer .border-b + div {
+    gap: .7rem !important;
+  }
+}
