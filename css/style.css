@@ -1398,3 +1398,26 @@ a[aria-current="page"] {
 #booking-calendar-card h3 {
   color: #39204F !important;
 }
+
+/* Booking section heading and introductory copy above the calendar card. */
+#booking > .card-glass {
+  background: #FFFDFC !important;
+  border-color: rgba(81, 43, 120, .18) !important;
+}
+#booking > .card-glass > .text-center h2 {
+  color: #39204F !important;
+}
+#booking > .card-glass > .text-center h2 .text-gradient-green {
+  background: linear-gradient(90deg, #512B78 0%, #FF6B61 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+#booking > .card-glass > .text-center p {
+  color: #76677F !important;
+}
+#booking > .card-glass > .text-center > div:first-child {
+  color: #FF6B61 !important;
+  background: rgba(255, 107, 97, .10) !important;
+  border-color: rgba(255, 107, 97, .28) !important;
+}
