@@ -1,4 +1,23 @@
 /* ==========================================================================
+   Bigwin Digital — warm peach global canvas
+   Sampled from the pale background behind the portrait in the supplied image.
+   ========================================================================== */
+:root {
+  --bg-primary: #FCE9D6;
+}
+
+html,
+body {
+  background-color: #FCE9D6 !important;
+}
+
+.bg-cyber-grid {
+  background-color: #FCE9D6 !important;
+  background-image:
+    linear-gradient(to right, rgba(105, 66, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(105, 66, 42, 0.035) 1px, transparent 1px);
+}
+/* ==========================================================================
    Bigwin Digital - Custom Black & Vibrant Lime Green Stylesheet
    Brand Theme: Pitch Black (#000000) & Electric Lime (#00df59 / #00ff66)
    Tagline: "Grand Your Brand Day."
