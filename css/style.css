@@ -1113,3 +1113,19 @@ body [class~="bg-[#00df59]"] [class*="text-white"],
 body [class~="bg-[#00ff66]"] [class*="text-white"] {
   color: #FFFFFF !important;
 }
+
+/* Keep the homepage availability badge compact and centered above the hero copy. */
+.hero-anim-badge {
+  display: flex !important;
+  width: fit-content !important;
+  max-width: calc(100% - 2rem) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: .4rem .9rem !important;
+  gap: .5rem !important;
+}
+.hero-anim-badge > span:last-child {
+  line-height: 1.35 !important;
+}
