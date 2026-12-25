@@ -940,3 +940,103 @@ input[type="range"]::-moz-range-thumb {
 body [class*="from-[#030704]"] { --tw-gradient-from: #F8E8F1 var(--tw-gradient-from-position) !important; }
 body [class*="via-[#050a06]"] { --tw-gradient-to: rgb(255 243 232 / 0%) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #FFF3E8 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
 body [class*="to-[#030704]"] { --tw-gradient-to: #F8E8F1 var(--tw-gradient-to-position) !important; }
+
+/* ==========================================================================
+   Contrast and text-visibility repair — applied after the theme overrides
+   ========================================================================== */
+
+/* Old dark utility surfaces still exist in forms, dropdowns and dynamic cards.
+   Convert those surfaces as well, otherwise purple text can sit on near-black. */
+body [class*="bg-[#030504]"],
+body [class*="bg-[#060a07]"],
+body [class*="bg-[#080e09]"],
+body [class*="bg-[#060a07]"],
+body [class*="bg-[#030504]"],
+body [class*="bg-[#080e09]"],
+body [class*="bg-zinc-900"],
+body [class*="bg-zinc-800"],
+body [class*="bg-zinc-950"],
+body [class*="bg-slate-900"],
+body [class*="bg-slate-950"] {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: rgba(81, 43, 120, .22) !important;
+}
+
+/* Make copy readable inside legacy dark cards, popups, forms and dynamic content. */
+.card-glass [class*="text-white"],
+.card-glass [class*="text-slate-100"],
+.card-glass [class*="text-slate-200"],
+body [class*="bg-[#060a07]"] [class*="text-white"],
+body [class*="bg-[#080e09]"] [class*="text-white"],
+body [class*="bg-[#030504]"] [class*="text-white"],
+body [class*="bg-zinc-900"] [class*="text-white"],
+body [class*="bg-zinc-800"] [class*="text-white"] {
+  color: #39204F !important;
+}
+
+/* Dynamic blog cards and toast content use light surfaces and readable copy. */
+#homepage-latest-blog-grid article,
+#social-proof-toast,
+#services-dropdown,
+#services-dropdown-wrap > div,
+#audit-form,
+#audit-form > div {
+  color: #39204F !important;
+}
+#homepage-latest-blog-grid article {
+  background: #FFFFFF !important;
+  border-color: rgba(81, 43, 120, .2) !important;
+}
+#homepage-latest-blog-grid article h3,
+#homepage-latest-blog-grid article .font-bold,
+#homepage-latest-blog-grid article .font-semibold,
+#social-proof-toast .font-bold {
+  color: #39204F !important;
+}
+#homepage-latest-blog-grid article p,
+#social-proof-toast .text-slate-300,
+#social-proof-toast .text-slate-400 {
+  color: #76677F !important;
+}
+
+/* Inputs, select controls and dropdown triggers need a light field and dark text. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea,
+#services-trigger {
+  color: #39204F !important;
+  background-color: #FFFFFF !important;
+  border-color: rgba(81, 43, 120, .28) !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #76677F !important;
+  opacity: 1 !important;
+}
+label {
+  color: #39204F;
+}
+input:focus,
+select:focus,
+textarea:focus,
+#services-trigger:focus {
+  border-color: #FF6B61 !important;
+  outline-color: #FF6B61 !important;
+}
+
+/* Preserve white lettering only where it sits on a sufficiently dark action surface. */
+.btn-neon,
+.btn-neon:hover {
+  color: #FFFFFF !important;
+}
+.btn-neon-outline:hover {
+  color: #FFFFFF !important;
+}
+
+/* Improve contrast for small metadata, disabled states and footer copy. */
+body [class*="text-slate-500"],
+body [class*="text-zinc-500"],
+body [class*="text-gray-400"] {
+  color: #76677F !important;
+}
