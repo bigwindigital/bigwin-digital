@@ -934,3 +934,9 @@ input[type="range"]::-moz-range-thumb {
   background: #FF6B61 !important;
   border-color: #FFF3E8 !important;
 }
+
+
+/* Lighten formerly dark gradient bands so the three-colour system stays consistent. */
+body [class*="from-[#030704]"] { --tw-gradient-from: #F8E8F1 var(--tw-gradient-from-position) !important; }
+body [class*="via-[#050a06]"] { --tw-gradient-to: rgb(255 243 232 / 0%) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #FFF3E8 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+body [class*="to-[#030704]"] { --tw-gradient-to: #F8E8F1 var(--tw-gradient-to-position) !important; }
