@@ -1056,3 +1056,36 @@ body [class*="text-gray-400"] {
     filter: drop-shadow(0 0 12px rgba(255, 107, 97, .62));
   }
 }
+
+/* Replace remaining green hero text glows/spotlights with the coral brand accent. */
+@keyframes heroNeonBreathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(255, 107, 97, .18));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(255, 107, 97, .48));
+  }
+}
+@keyframes grandWordGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(255, 107, 97, .22);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 107, 97, .55);
+  }
+}
+@keyframes pillarSpotlight {
+  0%, 28%, 100% {
+    color: #FF6B61;
+    border-bottom-color: rgba(255, 107, 97, 0);
+    text-shadow: none;
+  }
+  6%, 22% {
+    color: #FF8A80;
+    border-bottom-color: rgba(255, 107, 97, .82);
+    text-shadow: 0 0 14px rgba(255, 107, 97, .42);
+  }
+}
+.hero-pillar {
+  border-bottom-color: rgba(255, 107, 97, 0);
+}
