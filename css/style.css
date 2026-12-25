@@ -1827,3 +1827,97 @@ footer .border-b + div {
       rgba(255,243,232,.18) 100%) !important;
   }
 }
+
+
+/* Technology ecosystem — polished cream / plum / coral presentation. */
+#partnerships {
+  position: relative !important;
+  isolation: isolate !important;
+  padding: 3.25rem 0 3.5rem !important;
+  border-top: 1px solid rgba(81,43,120,.10) !important;
+  border-bottom: 1px solid rgba(81,43,120,.10) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,107,97,.10), transparent 58%),
+    linear-gradient(180deg, #FFF8F2 0%, #FFF1E9 100%) !important;
+}
+#partnerships .ecosystem-eyebrow {
+  align-items: center;
+  color: #B94F59;
+  background: rgba(255,107,97,.09);
+  border: 1px solid rgba(255,107,97,.22);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+#partnerships .ecosystem-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #FF6B61;
+  box-shadow: 0 0 0 4px rgba(255,107,97,.12);
+}
+#partnerships .ecosystem-title {
+  color: #39204F;
+  font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+  line-height: 1.12;
+}
+#partnerships .ecosystem-title span {
+  color: #E45F64;
+}
+#partnerships .ecosystem-subtitle {
+  color: #77677F;
+  font-size: clamp(.88rem, 1.15vw, 1rem);
+  line-height: 1.55;
+}
+#partnerships .marquee-track-reverse {
+  align-items: center !important;
+  padding: 5px 0 12px;
+  animation-duration: 48s !important;
+}
+#partnerships .marquee-track-reverse:hover {
+  animation-play-state: paused !important;
+}
+#partnerships .marquee-track-reverse > div {
+  min-height: 76px;
+  padding: 1rem 1.55rem !important;
+  margin-left: .55rem !important;
+  margin-right: .55rem !important;
+  gap: .85rem !important;
+  border: 1px solid rgba(81,43,120,.12) !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.88) !important;
+  box-shadow: 0 8px 24px rgba(57,32,79,.055) !important;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease !important;
+}
+#partnerships .marquee-track-reverse > div:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,107,97,.42) !important;
+  box-shadow: 0 14px 30px rgba(57,32,79,.10) !important;
+}
+#partnerships .marquee-track-reverse > div span {
+  color: #39204F !important;
+  font-size: .96rem !important;
+  font-weight: 750 !important;
+}
+#partnerships .marquee-track-reverse > div > div:first-child {
+  width: 30px !important;
+  height: 30px !important;
+}
+#partnerships [style*="mask-image"] {
+  padding: 0 0 2px;
+}
+@media (max-width: 640px) {
+  #partnerships { padding: 2.5rem 0 2.7rem !important; }
+  #partnerships .ecosystem-heading { padding-left: 1.1rem; padding-right: 1.1rem; margin-bottom: 1.35rem !important; }
+  #partnerships .ecosystem-eyebrow { font-size: .62rem; letter-spacing: .08em; padding: .65rem .85rem; }
+  #partnerships .ecosystem-title { font-size: 1.55rem; }
+  #partnerships .ecosystem-subtitle { max-width: 330px; margin-left: auto; margin-right: auto; font-size: .84rem; }
+  #partnerships .marquee-track-reverse > div { min-height: 64px; padding: .8rem 1.15rem !important; border-radius: 15px !important; }
+  #partnerships .marquee-track-reverse > div span { font-size: .88rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #partnerships .marquee-track-reverse { animation: none !important; }
+}
