@@ -1799,3 +1799,31 @@ footer .border-b + div {
     gap: .7rem !important;
   }
 }
+
+
+/* HERO IMAGE FIT: preserve the complete supplied artwork without cropping. */
+.home-hero {
+  background-color: #FFF3E8 !important;
+  background-size: auto 100% !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+}
+@media (max-width: 900px) {
+  .home-hero {
+    background-size: auto 100% !important;
+    background-position: right center !important;
+  }
+}
+@media (max-width: 640px) {
+  .home-hero {
+    background-size: auto 58% !important;
+    background-position: right bottom !important;
+  }
+  .home-hero::before {
+    background: linear-gradient(180deg,
+      rgba(255,243,232,1) 0%,
+      rgba(255,243,232,.99) 42%,
+      rgba(255,243,232,.82) 64%,
+      rgba(255,243,232,.18) 100%) !important;
+  }
+}
