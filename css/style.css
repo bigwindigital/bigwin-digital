@@ -1255,3 +1255,19 @@ body div.border-y[class*="bg-[#050705]"] p {
 #case-studies [data-case-category] .bg-zinc-800 {
   background: #FFF0EC !important;
 }
+
+/* Keep the default preselected day/time visibly selected in coral as well. */
+#booking-calendar-card button[data-calendar-day][class*="bg-green-950"],
+#booking-calendar-card button[data-calendar-day][class*="border-[#00df59]"],
+#booking-calendar-card button[data-time-slot][class*="bg-[#00df59]"],
+#booking-calendar-card button[data-time-slot][class*="bg-green-"] {
+  background: #FF6B61 !important;
+  border-color: #FF6B61 !important;
+  color: #FFFFFF !important;
+}
+#booking-calendar-card button[data-calendar-day][class*="bg-green-950"] span,
+#booking-calendar-card button[data-calendar-day][class*="border-[#00df59]"] span,
+#booking-calendar-card button[data-time-slot][class*="bg-[#00df59]"] span,
+#booking-calendar-card button[data-time-slot][class*="bg-green-"] span {
+  color: #FFFFFF !important;
+}
