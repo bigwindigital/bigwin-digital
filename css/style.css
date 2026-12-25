@@ -1449,3 +1449,134 @@ a[aria-current="page"] {
   -webkit-text-fill-color: #8F8297 !important;
   opacity: 1 !important;
 }
+
+/* Homepage hero rebuilt around the supplied Bhopal + Delhi sunset artwork.
+   The artwork's cream negative space is intentionally kept on the left for copy. */
+.home-hero {
+  min-height: min(780px, calc(100svh - 112px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding: clamp(48px, 7vh, 84px) clamp(24px, 7vw, 120px) !important;
+  margin-bottom: 0 !important;
+  background-image: url('/assets/bhopal-delhi-hero.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  border-radius: 0 !important;
+}
+.home-hero > .hero-anim-badge,
+.home-hero > .hero-anim-tagline,
+.home-hero > .mb-5,
+.home-hero > h1,
+.home-hero > .hero-anim-sub,
+.home-hero > .hero-anim-cta,
+.home-hero > .hero-anim-trust {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+.home-hero > .hero-anim-badge {
+  justify-content: flex-start !important;
+  margin-bottom: 1.2rem !important;
+  background: rgba(255,255,255,.76) !important;
+  border-color: rgba(81,43,120,.2) !important;
+  color: #512B78 !important;
+  backdrop-filter: blur(8px);
+}
+.home-hero > .hero-anim-badge span:last-child {
+  color: #512B78 !important;
+}
+.home-hero > .mb-5 {
+  justify-content: flex-start !important;
+  margin-bottom: 1rem !important;
+}
+.home-hero .brand-tagline-wrapper {
+  color: #39204F !important;
+}
+.home-hero .hero-grand-glow {
+  color: #FF6B61 !important;
+  text-shadow: none !important;
+}
+.home-hero h1 {
+  max-width: 760px !important;
+  color: #39204F !important;
+  line-height: 1.08 !important;
+}
+.home-hero h1 .text-gradient-green-animated {
+  background: linear-gradient(90deg, #512B78 0%, #FF6B61 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.home-hero .hero-underline-path {
+  stroke: #FF6B61 !important;
+  filter: none !important;
+}
+.home-hero .hero-anim-sub {
+  max-width: 610px !important;
+  color: #5E5069 !important;
+  line-height: 1.65 !important;
+}
+.home-hero .hero-anim-cta {
+  justify-content: flex-start !important;
+  max-width: none !important;
+  flex-wrap: wrap !important;
+  margin-top: 2rem !important;
+}
+.home-hero .hero-anim-trust {
+  justify-content: flex-start !important;
+  color: #76677F !important;
+}
+.home-hero .hero-anim-trust > div {
+  color: #512B78 !important;
+}
+.home-hero .hero-anim-trust svg {
+  color: #FF6B61 !important;
+}
+@media (min-width: 1600px) {
+  .home-hero h1 { max-width: 850px !important; }
+  .home-hero .hero-anim-sub { max-width: 680px !important; }
+}
+@media (max-width: 900px) {
+  .home-hero {
+    min-height: 720px !important;
+    background-position: 57% center !important;
+    padding: 64px 28px !important;
+  }
+  .home-hero h1 { max-width: 620px !important; }
+  .home-hero .hero-anim-sub { max-width: 560px !important; }
+}
+@media (max-width: 640px) {
+  .home-hero {
+    min-height: 760px !important;
+    padding: 52px 22px !important;
+    background-position: 63% center !important;
+  }
+  .home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,243,232,.98) 0%, rgba(255,243,232,.94) 54%, rgba(255,243,232,.42) 100%);
+    pointer-events: none;
+  }
+  .home-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+  .home-hero h1 {
+    font-size: clamp(2.25rem, 10vw, 3.4rem) !important;
+  }
+  .home-hero .hero-anim-sub {
+    font-size: 1rem !important;
+  }
+  .home-hero .hero-anim-cta {
+    width: 100% !important;
+    align-items: stretch !important;
+  }
+  .home-hero .hero-anim-cta > * {
+    width: 100% !important;
+  }
+}
