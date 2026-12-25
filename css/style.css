@@ -2071,3 +2071,40 @@ body:has(#about) section .inline-flex.rounded-full > svg {
     gap: .55rem !important;
   }
 }
+
+
+/* Homepage pagination: use plum purple instead of neon green/coral. */
+body:has(#about) section .pagination button,
+body:has(#about) section .pagination a,
+body:has(#about) section [class*="pagination"] button,
+body:has(#about) section [class*="pagination"] a,
+body:has(#about) section [class*="page-number"],
+body:has(#about) section button[aria-label*="page" i],
+body:has(#about) section a[aria-label*="page" i] {
+  color: #512B78 !important;
+  border-color: rgba(81,43,120,.24) !important;
+}
+body:has(#about) section .pagination .active,
+body:has(#about) section .pagination [aria-current="page"],
+body:has(#about) section [class*="pagination"] .active,
+body:has(#about) section [class*="pagination"] [aria-current="page"],
+body:has(#about) section [class*="page-number"].active,
+body:has(#about) section button[aria-current="page"],
+body:has(#about) section a[aria-current="page"] {
+  background: #512B78 !important;
+  border-color: #512B78 !important;
+  color: #FFFFFF !important;
+}
+body:has(#about) section .swiper-pagination-bullet,
+body:has(#about) section .splide__pagination__page,
+body:has(#about) section .carousel-indicator,
+body:has(#about) section [data-carousel-indicator] {
+  background: #D8C5E5 !important;
+}
+body:has(#about) section .swiper-pagination-bullet-active,
+body:has(#about) section .splide__pagination__page.is-active,
+body:has(#about) section .carousel-indicator.active,
+body:has(#about) section [data-carousel-indicator][aria-current="true"],
+body:has(#about) section [data-carousel-indicator].active {
+  background: #512B78 !important;
+}
