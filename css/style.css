@@ -1271,3 +1271,82 @@ body div.border-y[class*="bg-[#050705]"] p {
 #booking-calendar-card button[data-time-slot][class*="bg-green-"] span {
   color: #FFFFFF !important;
 }
+
+/* Strategy scheduler buttons: consistent cream defaults and coral active state. */
+#booking-calendar-card button[data-calendar-day],
+#booking-calendar-card button[data-time-slot] {
+  background: #FFF3E8 !important;
+  color: #39204F !important;
+  border: 1px solid rgba(81, 43, 120, .22) !important;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease !important;
+}
+#booking-calendar-card button[data-calendar-day] span,
+#booking-calendar-card button[data-time-slot] span {
+  color: #39204F !important;
+}
+#booking-calendar-card button[data-calendar-day]:hover:not(:disabled),
+#booking-calendar-card button[data-time-slot]:hover:not(:disabled) {
+  background: #F8E8F1 !important;
+  border-color: #7041A6 !important;
+}
+#booking-calendar-card button[data-calendar-day][style*="background: rgb(255, 107, 97)"],
+#booking-calendar-card button[data-time-slot][style*="background: rgb(255, 107, 97)"] {
+  background: #FF6B61 !important;
+  border-color: #FF6B61 !important;
+  color: #FFFFFF !important;
+}
+#booking-calendar-card button[data-calendar-day][style*="background: rgb(255, 107, 97)"] span,
+#booking-calendar-card button[data-time-slot][style*="background: rgb(255, 107, 97)"] span {
+  color: #FFFFFF !important;
+}
+#booking-calendar-card button[data-time-slot]:disabled,
+#booking-calendar-card button[data-time-slot][aria-disabled="true"] {
+  background: #F0EBF1 !important;
+  color: #A59AAA !important;
+  border-color: #E5DCE8 !important;
+  opacity: .62 !important;
+}
+
+/* Replace remaining green pagination and carousel indicators with the brand palette. */
+.pagination button,
+.pagination a,
+.pagination [aria-current="page"],
+.pagination .active,
+.page-link,
+.page-item.active .page-link,
+button[aria-label*="page" i],
+a[aria-label*="page" i],
+[role="navigation"][aria-label*="pagination" i] a,
+[role="navigation"][aria-label*="pagination" i] button {
+  accent-color: #FF6B61;
+}
+.pagination [aria-current="page"],
+.pagination .active,
+.page-item.active .page-link,
+.page-link.active,
+button[aria-current="page"],
+a[aria-current="page"] {
+  background: #FF6B61 !important;
+  border-color: #FF6B61 !important;
+  color: #FFFFFF !important;
+}
+.pagination button:not(.active):not([aria-current="page"]),
+.pagination a:not(.active):not([aria-current="page"]),
+.page-link:not(.active) {
+  color: #512B78 !important;
+  border-color: rgba(81, 43, 120, .2) !important;
+}
+.swiper-pagination-bullet,
+.splide__pagination__page,
+.carousel-indicator,
+[data-carousel-indicator] {
+  background: #D8C5E5 !important;
+  opacity: 1 !important;
+}
+.swiper-pagination-bullet-active,
+.splide__pagination__page.is-active,
+.carousel-indicator.active,
+[data-carousel-indicator][aria-current="true"],
+[data-carousel-indicator].active {
+  background: #FF6B61 !important;
+}
