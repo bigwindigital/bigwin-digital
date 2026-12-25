@@ -1350,3 +1350,51 @@ a[aria-current="page"] {
 [data-carousel-indicator].active {
   background: #FF6B61 !important;
 }
+
+/* Booking section typography: strong purple hierarchy and readable muted copy. */
+#booking-calendar-card {
+  color: #39204F !important;
+}
+#booking-calendar-card label,
+#booking-calendar-card .text-\[\#00df59\],
+#booking-calendar-card .text-green-300,
+#booking-calendar-card .text-green-400 {
+  color: #512B78 !important;
+}
+#booking-calendar-card p,
+#booking-calendar-card .text-slate-400,
+#booking-calendar-card .text-slate-500,
+#booking-calendar-card .text-zinc-500 {
+  color: #76677F !important;
+}
+#booking-calendar-card #selected-slot-details {
+  color: #FF6B61 !important;
+  font-weight: 700 !important;
+}
+#booking-calendar-card button[data-calendar-day] span,
+#booking-calendar-card button[data-time-slot] span {
+  color: #39204F !important;
+}
+#booking-calendar-card button[data-calendar-day][style*="background: rgb(255, 107, 97)"] span,
+#booking-calendar-card button[data-time-slot][style*="background: rgb(255, 107, 97)"] span {
+  color: #FFFFFF !important;
+}
+#booking-calendar-card button[data-time-slot]:disabled span {
+  color: #A59AAA !important;
+}
+#booking-calendar-card input,
+#booking-calendar-card input::placeholder {
+  color: #39204F !important;
+}
+#booking-calendar-card input::placeholder {
+  color: #82758B !important;
+}
+
+/* The heading and eyebrow above the booking panel follow the same palette. */
+#booking-calendar-card ~ * {
+  color: inherit;
+}
+#booking-calendar-card h2,
+#booking-calendar-card h3 {
+  color: #39204F !important;
+}
