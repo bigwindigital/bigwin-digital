@@ -382,7 +382,7 @@ function initCalendarScheduler() {
       btn.setAttribute('aria-disabled', 'true');
       btn.style.setProperty('background', '#0a0e0b', 'important');
       btn.style.setProperty('color', '#52525b', 'important');
-      btn.style.setProperty('border-color', '#27272a', 'important');
+      btn.style.setProperty('border-color', 'rgba(81, 43, 120, .28)', 'important');
       btn.style.setProperty('font-weight', '600', 'important');
       btn.style.setProperty('opacity', '0.35', 'important');
       btn.style.setProperty('text-decoration', 'none', 'important');
@@ -487,7 +487,7 @@ function initCalendarScheduler() {
     // Hover effects for unselected available slots
     btn.addEventListener('mouseenter', () => {
       if (!btn.disabled && btn.getAttribute('data-time-slot') !== selectedTime) {
-        btn.style.setProperty('border-color', '#00df59', 'important');
+        btn.style.setProperty('border-color', '#7041A6', 'important');
       }
     });
     btn.addEventListener('mouseleave', () => {
