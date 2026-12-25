@@ -1040,3 +1040,19 @@ body [class*="text-zinc-500"],
 body [class*="text-gray-400"] {
   color: #76677F !important;
 }
+
+/* Homepage hero accent: coral is the stronger, warmer contrast against purple. */
+.hero-underline-path {
+  stroke: #FF6B61 !important;
+  filter: drop-shadow(0 0 5px rgba(255, 107, 97, .38));
+}
+@keyframes heroUnderlinePulse {
+  0%, 100% {
+    opacity: .72;
+    filter: drop-shadow(0 0 4px rgba(255, 107, 97, .28));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(255, 107, 97, .62));
+  }
+}
